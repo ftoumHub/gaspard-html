@@ -1,13 +1,18 @@
-/* La photo de fond couvre tout l'écran, même si la page est courte */
-html {
-	min-height: 100%;
-}
-
 body {
-	background: url(pexels-dante-juhasz-62201650-15787585.jpg);
-	background-size: cover;
 	/*background-color:gray;*/
 	font-family: 'Trebuchet MS', Arial, sans-serif;
+}
+
+/* La photo de fond : toujours de la taille de l'écran, elle reste fixe quand on défile */
+body::before {
+	content: "";
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	z-index: -1; /* derrière le texte */
+	background: url(pexels-dante-juhasz-62201650-15787585.jpg) center / cover no-repeat;
 }
 
 #bloc_page {
