@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mes fiches HTML et CSS</title>
+<style>
+* { box-sizing: border-box; }
+body { max-width: 900px; margin: auto; padding: 20px; font: 17px/1.5 'Trebuchet MS', Arial, sans-serif; color: #1A1A1A; background: white; }
+h1, h2 { line-height: 1.2; }
+h2 { margin-top: 0; padding: 10px 14px; color: white; background: #B00020; }
+section { margin-top: 50px; }
+table { width: 100%; margin: 14px 0; border-collapse: collapse; }
+th, td { padding: 7px 10px; border: 1px solid #BBB; text-align: left; vertical-align: top; }
+th { background: #EEE; }
+code { font: 0.9em Consolas, monospace; background: #F0F0F0; padding: 1px 4px; overflow-wrap: anywhere; }
+pre { margin: 6px 0 12px; padding: 12px; overflow-x: auto; background: #F0F0F0; line-height: 1.35; }
+pre code { padding: 0; overflow-wrap: normal; }
+kbd { padding: 1px 6px; border: 1px solid #888; border-radius: 4px; }
+.exemple { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 14px 0; }
+.exemple > div { min-width: 0; }
+.nom { margin: 0; font-size: 14px; font-weight: bold; }
+iframe { width: 100%; margin-top: 6px; border: 1px solid #888; }
+.retenir, .jeu { padding: 12px 14px; }
+.retenir { background: #FFF3B0; }
+.jeu { border: 2px dashed #B00020; }
+.jeu p { margin-top: 0; }
+summary { cursor: pointer; }
+a:focus-visible, summary:focus-visible { outline: 3px solid #B00020; outline-offset: 2px; }
+@media (max-width: 650px) { .exemple { grid-template-columns: 1fr; } body { padding: 12px; } }
+@media print { body { font-size: 11pt; padding: 0; } section { break-before: page; margin: 0; } h2, th, .retenir, pre, code { print-color-adjust: exact; -webkit-print-color-adjust: exact; } h3 { break-after: avoid; } tr, pre, .retenir, .jeu, .exemple { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<h1>Mes fiches HTML et CSS</h1>
+<p>Ces fiches t'apprennent à construire un site, en partant du site sur Porsche. Suis-les dans l'ordre, une ou deux à la fois. Pour chacune : lis l'idée, recopie l'exemple, puis fais l'exercice avant de regarder la réponse.</p>
+<h2 id="sommaire">Sommaire</h2>
+<ol><li><a href="#fiche-1">Comment marche un site ?</a></li><li><a href="#fiche-2">Le squelette d'une page</a></li><li><a href="#fiche-3">Les balises et les attributs</a> (déjà commencé : pour réviser)</li><li><a href="#fiche-4">Les liens, les images et les chemins</a></li><li><a href="#fiche-5">Les tableaux</a> (déjà commencé : pour réviser)</li><li><a href="#fiche-6">Écrire du CSS et choisir un sélecteur</a> (déjà commencé : pour réviser)</li><li><a href="#fiche-7">Tout est une boîte</a></li><li><a href="#fiche-8">Organiser la page</a></li><li><a href="#fiche-9">S'adapter à tous les écrans</a></li><li><a href="#fiche-10">Les trois astuces de notre site</a></li><li><a href="#fiche-11">Construire son site, étape par étape</a></li></ol>
+<section id="fiche-1">
+<h2>Fiche 1 : Comment marche un site ?</h2>
+<p>Un site, c'est un dossier avec des fichiers. Le <strong>navigateur</strong> (Chrome, Firefox...) lit ces fichiers et dessine la page.</p><p>Imagine une voiture :</p><table><tr><th scope="col">Langage</th><th scope="col">Dans la voiture</th><th scope="col">Dans la page</th></tr><tr><td><strong>HTML</strong></td><td>Le châssis et les pièces</td><td>Le contenu : titres, textes, images</td></tr><tr><td><strong>CSS</strong></td><td>La peinture et le design</td><td>L'apparence : couleurs, tailles, position</td></tr></table><p>Pour travailler, tu répètes toujours les trois mêmes gestes :</p><ol><li>tu modifies le fichier dans l'éditeur ;</li><li>tu enregistres avec <kbd>Ctrl</kbd> + <kbd>S</kbd> ;</li><li>tu recharges la page dans le navigateur avec <kbd>F5</kbd>.</li></ol><p class="retenir"><strong>À retenir :</strong> le HTML dit <em>ce qu'il y a</em>, le CSS dit <em>à quoi ça ressemble</em>.</p><div class="jeu"><p><strong>À toi de jouer :</strong> pour mettre un titre en rouge, tu changes le HTML ou le CSS ? Et pour corriger une faute dans ce titre ?</p><details><summary>Voir la réponse</summary><p>La couleur : le CSS. La faute : le HTML, car c'est le contenu.</p></details></div>
+<p><a href="#sommaire">Retour au sommaire</a></p>
+</section>
+<section id="fiche-2">
+<h2>Fiche 2 : Le squelette d'une page</h2>
+<p>Toutes les pages HTML commencent de la même façon. Pas besoin de l'apprendre par cœur : on le copie, puis on le remplit.</p><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;fr&quot;&gt;
+
+&lt;head&gt;
+    &lt;meta charset=&quot;utf-8&quot;&gt;
+    &lt;title&gt;Mon site&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+    &lt;h1&gt;Bonjour !&lt;/h1&gt;
+&lt;/body&gt;
+
+&lt;/html&gt;</code></pre><table><tr><th scope="col">Ligne</th><th scope="col">À quoi elle sert</th></tr><tr><td><code>&lt;!DOCTYPE html&gt;</code></td><td>Annonce au navigateur : « ceci est une page HTML »</td></tr><tr><td><code>&lt;html lang=&quot;fr&quot;&gt;</code></td><td>Contient toute la page, écrite en français</td></tr><tr><td><code>&lt;head&gt;</code></td><td>Les réglages : ils ne s'affichent pas dans la page</td></tr><tr><td><code>&lt;meta charset=&quot;utf-8&quot;&gt;</code></td><td>Affiche correctement les accents</td></tr><tr><td><code>&lt;title&gt;</code></td><td>Le texte de l'onglet du navigateur</td></tr><tr><td><code>&lt;body&gt;</code></td><td>Tout ce qu'on voit dans la page</td></tr></table><p class="retenir"><strong>À retenir :</strong> <code>&lt;head&gt;</code> = les réglages, <code>&lt;body&gt;</code> = ce qu'on voit.</p><div class="jeu"><p><strong>À toi de jouer :</strong> crée un fichier <code>essai.html</code>, recopie ce squelette et change le texte de l'onglet. Quelle ligne as-tu modifiée ?</p><details><summary>Voir la réponse</summary><p>La ligne <code>&lt;title&gt;</code>, dans le <code>&lt;head&gt;</code>.</p></details></div>
+<p><a href="#sommaire">Retour au sommaire</a></p>
+</section>
+<section id="fiche-3">
+<h2>Fiche 3 : Les balises et les attributs</h2>
+<p>Une balise, c'est une étiquette qui dit ce qu'est un contenu. En général, on l'ouvre, puis on la ferme avec <code>/</code>.</p><div class="exemple"><div><p class="nom">HTML</p><pre><code>&lt;h1&gt;Porsche&lt;/h1&gt;
+&lt;p&gt;Une marque &lt;strong&gt;allemande&lt;/strong&gt;.&lt;/p&gt;
+&lt;ul&gt;
+    &lt;li&gt;La 356&lt;/li&gt;
+    &lt;li&gt;La 911&lt;/li&gt;
+&lt;/ul&gt;</code></pre></div><div><p class="nom">Résultat dans le navigateur</p><iframe title="Résultat de l'exemple" style="height:190px" srcdoc="&lt;!DOCTYPE html&gt;&lt;html lang=&quot;fr&quot;&gt;&lt;style&gt;body{font-family:Arial;margin:10px}&lt;/style&gt;&lt;style&gt;&lt;/style&gt;&lt;body&gt;&lt;h1&gt;Porsche&lt;/h1&gt;
+&lt;p&gt;Une marque &lt;strong&gt;allemande&lt;/strong&gt;.&lt;/p&gt;
+&lt;ul&gt;
+    &lt;li&gt;La 356&lt;/li&gt;
+    &lt;li&gt;La 911&lt;/li&gt;
+&lt;/ul&gt;&lt;/body&gt;&lt;/html&gt;"></iframe></div></div><table><tr><th scope="col">Balise</th><th scope="col">Rôle</th></tr><tr><td><code>&lt;h1&gt;</code> à <code>&lt;h6&gt;</code></td><td>Les titres, du plus important au moins important</td></tr><tr><td><code>&lt;p&gt;</code></td><td>Un paragraphe</td></tr><tr><td><code>&lt;strong&gt;</code></td><td>Un texte important</td></tr><tr><td><code>&lt;ul&gt;</code> et <code>&lt;li&gt;</code></td><td>Une liste, et chaque élément de la liste</td></tr><tr><td><code>&lt;div&gt;</code></td><td>Une boîte neutre, pour regrouper des éléments</td></tr></table><p>Un <strong>attribut</strong> ajoute une information à la balise. Il s'écrit dans la balise ouvrante : <code>nom=&quot;valeur&quot;</code>.</p><pre><code>&lt;p class=&quot;important&quot;&gt;Bonjour&lt;/p&gt;</code></pre><p>Ici, l'attribut s'appelle <code>class</code> et sa valeur est <code>important</code>.</p><p class="retenir"><strong>À retenir :</strong> une balise ouverte à l'intérieur d'une autre doit être fermée avant elle, comme des boîtes rangées l'une dans l'autre.</p><div class="jeu"><p><strong>À toi de jouer :</strong> trouve l'erreur : <code>&lt;p&gt;La &lt;strong&gt;911&lt;/p&gt;&lt;/strong&gt;</code></p><details><summary>Voir la réponse</summary><p><code>&lt;strong&gt;</code> est à l'intérieur de <code>&lt;p&gt;</code> : il faut la fermer en premier.</p><pre><code>&lt;p&gt;La &lt;strong&gt;911&lt;/strong&gt;&lt;/p&gt;</code></pre></details></div>
+<p><a href="#sommaire">Retour au sommaire</a></p>
+</section>
+<section id="fiche-4">
+<h2>Fiche 4 : Les liens, les images et les chemins</h2>
+<p>Un lien a besoin de deux choses : où aller (<code>href</code>) et le texte à cliquer.</p><pre><code>&lt;!-- Vers un autre site --&gt;
+&lt;a href=&quot;https://www.porsche.com&quot;&gt;Le site de Porsche&lt;/a&gt;
+
+&lt;!-- Vers une autre page de mon site --&gt;
+&lt;a href=&quot;pages/historique.html&quot;&gt;L&#x27;historique&lt;/a&gt;
+
+&lt;!-- Vers un endroit de la même page : # suivi de son id --&gt;
+&lt;a href=&quot;#ligne-911&quot;&gt;Montrer la 911&lt;/a&gt;</code></pre><p>Une image se place avec <code>&lt;img&gt;</code>. Cette balise ne se ferme pas.</p><div class="exemple"><div><p class="nom">HTML</p><pre><code>&lt;img src=&quot;../images/porsche-356.jpg&quot;
+     alt=&quot;Porsche 356 beige&quot;
+     width=&quot;200&quot;&gt;</code></pre></div><div><p class="nom">Résultat dans le navigateur</p><iframe title="Résultat de l'exemple" style="height:170px" srcdoc="&lt;!DOCTYPE html&gt;&lt;html lang=&quot;fr&quot;&gt;&lt;style&gt;body{font-family:Arial;margin:10px}&lt;/style&gt;&lt;style&gt;&lt;/style&gt;&lt;body&gt;&lt;img src=&quot;../images/porsche-356.jpg&quot;
+     alt=&quot;Porsche 356 beige&quot;
+     width=&quot;200&quot;&gt;&lt;/body&gt;&lt;/html&gt;"></iframe></div></div><p><code>src</code> donne le fichier. <code>alt</code> décrit l'image pour les personnes aveugles, ou si l'image ne s'affiche pas.</p><h3>Le chemin : comment trouver un fichier ?</h3><p>On part toujours du fichier où l'on écrit.</p><pre><code>gaspard-html/
+    index.html
+    images/
+        porsche-356.jpg
+    pages/
+        historique.html</code></pre><table><tr><th scope="col">Je suis dans</th><th scope="col">Je veux l'image</th><th scope="col">J'écris</th></tr><tr><td><code>index.html</code></td><td>J'entre dans le dossier images</td><td><code>images/porsche-356.jpg</code></td></tr><tr><td><code>pages/historique.html</code></td><td>Je sors de pages, puis j'entre dans images</td><td><code>../images/porsche-356.jpg</code></td></tr></table><p class="retenir"><strong>À retenir :</strong> <code>../</code> veut dire « je remonte d'un dossier ».</p><div class="jeu"><p><strong>À toi de jouer :</strong> tu es dans <code>pages/historique.html</code>. Écris un lien vers <code>index.html</code>.</p><details><summary>Voir la réponse</summary><pre><code>&lt;a href=&quot;../index.html&quot;&gt;Accueil&lt;/a&gt;</code></pre></details></div>
+<p><a href="#sommaire">Retour au sommaire</a></p>
+</section>
+<section id="fiche-5">
+<h2>Fiche 5 : Les tableaux</h2>
+<p>Un tableau se construit <strong>ligne par ligne</strong>, et dans chaque ligne, case par case.</p><div class="exemple"><div><p class="nom">HTML</p><pre><code>&lt;table&gt;
+    &lt;tr&gt;
+        &lt;th&gt;Modèle&lt;/th&gt;
+        &lt;th&gt;Année&lt;/th&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+        &lt;td&gt;356&lt;/td&gt;
+        &lt;td&gt;1948&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+        &lt;td&gt;911&lt;/td&gt;
+        &lt;td&gt;1964&lt;/td&gt;
+    &lt;/tr&gt;
+&lt;/table&gt;</code></pre><p class="nom">CSS</p><pre><code>table {
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid black;
+    padding: 8px;
+}</code></pre></div><div><p class="nom">Résultat dans le navigateur</p><iframe title="Résultat de l'exemple" style="height:150px" srcdoc="&lt;!DOCTYPE html&gt;&lt;html lang=&quot;fr&quot;&gt;&lt;style&gt;body{font-family:Arial;margin:10px}&lt;/style&gt;&lt;style&gt;table {
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid black;
+    padding: 8px;
+}&lt;/style&gt;&lt;body&gt;&lt;table&gt;
+    &lt;tr&gt;
+        &lt;th&gt;Modèle&lt;/th&gt;
+        &lt;th&gt;Année&lt;/th&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+        &lt;td&gt;356&lt;/td&gt;
+        &lt;td&gt;1948&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+        &lt;td&gt;911&lt;/td&gt;
+        &lt;td&gt;1964&lt;/td&gt;
+    &lt;/tr&gt;
+&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;"></iframe></div></div><table><tr><th scope="col">Balise</th><th scope="col">En anglais</th><th scope="col">Rôle</th></tr><tr><td><code>&lt;table&gt;</code></td><td>table</td><td>Le tableau entier</td></tr><tr><td><code>&lt;tr&gt;</code></td><td>table row</td><td>Une ligne</td></tr><tr><td><code>&lt;th&gt;</code></td><td>table header</td><td>Une case de titre</td></tr><tr><td><code>&lt;td&gt;</code></td><td>table data</td><td>Une case normale</td></tr></table><p><code>border-collapse: collapse</code> colle les cases. Sans cette ligne, chaque case garde sa propre bordure.</p><p class="retenir"><strong>À retenir :</strong> toutes les lignes doivent avoir le même nombre de cases.</p><div class="jeu"><p><strong>À toi de jouer :</strong> ajoute la Taycan, sortie en 2019.</p><details><summary>Voir la réponse</summary><p>On copie une ligne et on change le texte :</p><pre><code>&lt;tr&gt;
+    &lt;td&gt;Taycan&lt;/td&gt;
+    &lt;td&gt;2019&lt;/td&gt;
+&lt;/tr&gt;</code></pre></details></div>
+<p><a href="#sommaire">Retour au sommaire</a></p>
+</section>
+<section id="fiche-6">
+<h2>Fiche 6 : Écrire du CSS et choisir un sélecteur</h2>
+<p>D'abord, on relie le fichier CSS à la page, dans le <code>&lt;head&gt;</code> :</p><pre><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;css/styleSNT.css&quot;&gt;</code></pre><p>Ensuite, une règle CSS répond à trois questions : <strong>qui</strong> ? <strong>quoi</strong> ? <strong>comment</strong> ?</p><pre><code>h1 {
+    color: red;
+}</code></pre><table><tr><th scope="col">Morceau</th><th scope="col">Son nom</th><th scope="col">La question</th></tr><tr><td><code>h1</code></td><td>Le sélecteur</td><td>Qui ? Les titres h1</td></tr><tr><td><code>color</code></td><td>La propriété</td><td>Quoi ? La couleur du texte</td></tr><tr><td><code>red</code></td><td>La valeur</td><td>Comment ? En rouge</td></tr></table><p>Il existe trois sélecteurs de base :</p><div class="exemple"><div><p class="nom">HTML</p><pre><code>&lt;p&gt;Un paragraphe.&lt;/p&gt;
+&lt;p class=&quot;rapide&quot;&gt;Une 911.&lt;/p&gt;
+&lt;p class=&quot;rapide&quot;&gt;Une 917.&lt;/p&gt;
+&lt;p id=&quot;unique&quot;&gt;La 356.&lt;/p&gt;</code></pre><p class="nom">CSS</p><pre><code>p {
+    color: gray;
+}
+
+.rapide {
+    color: red;
+}
+
+#unique {
+    color: blue;
+}</code></pre></div><div><p class="nom">Résultat dans le navigateur</p><iframe title="Résultat de l'exemple" style="height:180px" srcdoc="&lt;!DOCTYPE html&gt;&lt;html lang=&quot;fr&quot;&gt;&lt;style&gt;body{font-family:Arial;margin:10px}&lt;/style&gt;&lt;style&gt;p {
+    color: gray;
+}
+
+.rapide {
+    color: red;
+}
+
+#unique {
+    color: blue;
+}&lt;/style&gt;&lt;body&gt;&lt;p&gt;Un paragraphe.&lt;/p&gt;
+&lt;p class=&quot;rapide&quot;&gt;Une 911.&lt;/p&gt;
+&lt;p class=&quot;rapide&quot;&gt;Une 917.&lt;/p&gt;
+&lt;p id=&quot;unique&quot;&gt;La 356.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;"></iframe></div></div><table><tr><th scope="col">Sélecteur</th><th scope="col">Il vise</th><th scope="col">Comme dans un lycée</th></tr><tr><td><code>p</code></td><td>Toutes les balises p</td><td>« Tous les élèves »</td></tr><tr><td><code>.rapide</code></td><td>Tous ceux qui ont class="rapide"</td><td>« Tous ceux du club de foot »</td></tr><tr><td><code>#unique</code></td><td>Le seul qui a id="unique"</td><td>« L'élève avec ce numéro de carte »</td></tr></table><p>Si plusieurs règles visent le même élément, la plus précise gagne : <code>#id</code> bat <code>.classe</code>, qui bat <code>balise</code>.</p><p class="retenir"><strong>À retenir :</strong> le point et le dièse s'écrivent dans le CSS, pas dans la valeur de class ou de id du HTML.</p><div class="jeu"><p><strong>À toi de jouer :</strong> mets en vert tous les éléments qui ont la classe <code>electrique</code>.</p><details><summary>Voir la réponse</summary><pre><code>.electrique {
+    color: green;
+}</code></pre></details></div>
+<p><a href="#sommaire">Retour au sommaire</a></p>
+</section>
+<section id="fiche-7">
+<h2>Fiche 7 : Tout est une boîte</h2>
+<p>Pour le navigateur, chaque élément est une boîte rectangulaire. Pense à un cadeau, de l'intérieur vers l'extérieur :</p><table><tr><th scope="col">Propriété</th><th scope="col">C'est quoi ?</th><th scope="col">Le cadeau</th></tr><tr><td>Le contenu</td><td>Le texte ou l'image</td><td>L'objet</td></tr><tr><td><code>padding</code></td><td>L'espace à l'intérieur de la bordure</td><td>Le papier bulle</td></tr><tr><td><code>border</code></td><td>Le trait autour</td><td>Le carton</td></tr><tr><td><code>margin</code></td><td>L'espace à l'extérieur</td><td>La distance avec le cadeau voisin</td></tr></table><div class="exemple"><div><p class="nom">HTML</p><pre><code>&lt;div class=&quot;boite&quot;&gt;La 911&lt;/div&gt;
+&lt;div class=&quot;boite&quot;&gt;La 356&lt;/div&gt;</code></pre><p class="nom">CSS</p><pre><code>.boite {
+    padding: 20px;
+    border: 3px solid red;
+    margin: 15px;
+    background-color: lightyellow;
+}</code></pre></div><div><p class="nom">Résultat dans le navigateur</p><iframe title="Résultat de l'exemple" style="height:230px" srcdoc="&lt;!DOCTYPE html&gt;&lt;html lang=&quot;fr&quot;&gt;&lt;style&gt;body{font-family:Arial;margin:10px}&lt;/style&gt;&lt;style&gt;.boite {
+    padding: 20px;
+    border: 3px solid red;
+    margin: 15px;
+    background-color: lightyellow;
+}&lt;/style&gt;&lt;body&gt;&lt;div class=&quot;boite&quot;&gt;La 911&lt;/div&gt;
+&lt;div class=&quot;boite&quot;&gt;La 356&lt;/div&gt;&lt;/body&gt;&lt;/html&gt;"></iframe></div></div><p class="retenir"><strong>À retenir :</strong> padding = espace dedans, margin = espace dehors.</p><div class="jeu"><p><strong>À toi de jouer :</strong> le texte touche la bordure de sa boîte. Quelle propriété faut-il augmenter ? Et si deux boîtes sont trop proches ?</p><details><summary>Voir la réponse</summary><p>Texte trop près du bord : <code>padding</code>. Boîtes trop proches : <code>margin</code>.</p></details></div>
+<p><a href="#sommaire">Retour au sommaire</a></p>
+</section>
+<section id="fiche-8">
+<h2>Fiche 8 : Organiser la page</h2>
+<p>Dans notre site, chaque page a trois grandes zones :</p><pre><code>&lt;body&gt;
+    &lt;header&gt; Le menu &lt;/header&gt;
+    &lt;main&gt;   Le contenu &lt;/main&gt;
+    &lt;footer&gt; Les crédits &lt;/footer&gt;
+&lt;/body&gt;</code></pre><p>Ce sont des boîtes comme <code>&lt;div&gt;</code>, mais leur nom dit à quoi elles servent.</p><h3>Mettre des éléments côte à côte</h3><p>Normalement, les boîtes s'empilent de haut en bas. Avec <code>display: flex</code> sur la boîte <strong>parent</strong>, ses enfants se rangent sur une ligne.</p><div class="exemple"><div><p class="nom">HTML</p><pre><code>&lt;div class=&quot;garage&quot;&gt;
+    &lt;div class=&quot;voiture&quot;&gt;356&lt;/div&gt;
+    &lt;div class=&quot;voiture&quot;&gt;911&lt;/div&gt;
+    &lt;div class=&quot;voiture&quot;&gt;917&lt;/div&gt;
+&lt;/div&gt;</code></pre><p class="nom">CSS</p><pre><code>.garage {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.voiture {
+    padding: 15px;
+    color: white;
+    background-color: darkred;
+}</code></pre></div><div><p class="nom">Résultat dans le navigateur</p><iframe title="Résultat de l'exemple" style="height:100px" srcdoc="&lt;!DOCTYPE html&gt;&lt;html lang=&quot;fr&quot;&gt;&lt;style&gt;body{font-family:Arial;margin:10px}&lt;/style&gt;&lt;style&gt;.garage {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.voiture {
+    padding: 15px;
+    color: white;
+    background-color: darkred;
+}&lt;/style&gt;&lt;body&gt;&lt;div class=&quot;garage&quot;&gt;
+    &lt;div class=&quot;voiture&quot;&gt;356&lt;/div&gt;
+    &lt;div class=&quot;voiture&quot;&gt;911&lt;/div&gt;
+    &lt;div class=&quot;voiture&quot;&gt;917&lt;/div&gt;
+&lt;/div&gt;&lt;/body&gt;&lt;/html&gt;"></iframe></div></div><table><tr><th scope="col">Propriété</th><th scope="col">Effet</th></tr><tr><td><code>display: flex</code></td><td>Range les enfants côte à côte</td></tr><tr><td><code>justify-content: center</code></td><td>Les centre sur la ligne</td></tr><tr><td><code>gap: 10px</code></td><td>Laisse 10 px entre eux</td></tr><tr><td><code>flex-direction: column</code></td><td>Les range de haut en bas</td></tr></table><p class="retenir"><strong>À retenir :</strong> on écrit display: flex sur le parent, pas sur les enfants.</p><div class="jeu"><p><strong>À toi de jouer :</strong> dans <code>css/styleSNT.css</code>, quel sélecteur met les liens du menu côte à côte ?</p><details><summary>Voir la réponse</summary><p><code>nav ul</code> : la liste est le parent, et chaque <code>&lt;li&gt;</code> est un enfant. Ce sélecteur veut dire « les ul qui sont dans un nav ».</p></details></div>
+<p><a href="#sommaire">Retour au sommaire</a></p>
+</section>
+<section id="fiche-9">
+<h2>Fiche 9 : S'adapter à tous les écrans</h2>
+<p>Un site <strong>responsive</strong> reste agréable sur un téléphone comme sur un ordinateur. Il faut trois choses.</p><h3>1. Prévenir le téléphone</h3><p>Dans le <code>&lt;head&gt;</code>. Sinon, il affiche la page en tout petit :</p><pre><code>&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;</code></pre><h3>2. Utiliser des tailles souples</h3><table><tr><th scope="col">Écriture</th><th scope="col">Signification</th></tr><tr><td><code>width: 900px</code></td><td>Toujours 900 px, même si l'écran est plus petit : ça dépasse</td></tr><tr><td><code>max-width: 900px</code></td><td>900 px au maximum, moins si l'écran est petit</td></tr><tr><td><code>width: 50%</code></td><td>La moitié de la boîte parent</td></tr><tr><td><code>height: 40vh</code></td><td>40 % de la hauteur de l'écran</td></tr></table><h3>3. Changer le style sur petit écran</h3><p><code>@media</code> veut dire « seulement si... ». Ici : seulement si l'écran fait 600 px de large ou moins.</p><pre><code>h1 {
+    font-size: 44px;
+}
+
+@media (max-width: 600px) {
+    h1 {
+        font-size: 24px;
+    }
+}</code></pre><p class="retenir"><strong>À retenir :</strong> les règles @media se mettent à la fin du fichier, pour remplacer celles du dessus.</p><div class="jeu"><p><strong>À toi de jouer :</strong> ouvre le site et rétrécis la fenêtre. Dans l'historique, qu'est-ce qui disparaît ? Cherche pourquoi dans le CSS.</p><details><summary>Voir la réponse</summary><p>La photo de la 356 : sous 800 px, la règle <code>.grand-ecran</code> utilise <code>display: none</code>, qui cache un élément.</p></details></div>
+<p><a href="#sommaire">Retour au sommaire</a></p>
+</section>
+<section id="fiche-10">
+<h2>Fiche 10 : Les trois astuces de notre site</h2>
+<p>Cette fiche est un peu plus difficile. Garde-la pour la fin.</p><h3>Le calque de la photo de fond</h3><p>Pense à une feuille glissée <strong>derrière</strong> la page. Le CSS crée cette feuille tout seul, avec <code>::before</code>.</p><pre><code>.accueil::before {
+    content: &quot;&quot;;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: url(../images/photo.jpg) center / cover no-repeat;
+}</code></pre><table><tr><th scope="col">Ligne</th><th scope="col">Ce qu'elle fait</th></tr><tr><td><code>content: &quot;&quot;</code></td><td>Crée la feuille, sans texte dessus</td></tr><tr><td><code>position: fixed</code></td><td>L'accroche à l'écran</td></tr><tr><td><code>top</code>, <code>left</code>, <code>width</code>, <code>height</code></td><td>Lui donnent la taille de l'écran</td></tr><tr><td><code>z-index: -1</code></td><td>La glisse derrière le texte</td></tr><tr><td><code>background</code></td><td>Dessine la photo dessus, sans la déformer</td></tr></table><h3>La ligne qui devient jaune</h3><p>Le lien <code>href=&quot;#ligne-911&quot;</code> vise l'élément qui a <code>id=&quot;ligne-911&quot;</code>. En CSS, <code>:target</code> veut dire « l'élément visé ».</p><h3>La navigation au clavier</h3><p>Certaines personnes n'utilisent pas de souris. Avec <kbd>Tab</kbd>, on passe d'un lien à l'autre. <code>:focus-visible</code> entoure en jaune le lien sélectionné, pour savoir où l'on est.</p><p class="retenir"><strong>À retenir :</strong> ce qui suit : ou :: précise un sélecteur. « a » = les liens ; « a:hover » = le lien sous la souris.</p><div class="jeu"><p><strong>À toi de jouer :</strong> explique à quelqu'un à quoi sert le calque, en une phrase et sans regarder la fiche.</p><details><summary>Voir la réponse</summary><p>Par exemple : « C'est une couche placée derrière le texte, qui affiche la photo à la taille de l'écran. »</p></details></div>
+<p><a href="#sommaire">Retour au sommaire</a></p>
+</section>
+<section id="fiche-11">
+<h2>Fiche 11 : Construire son site, étape par étape</h2>
+<ol class='etapes'><li><strong>Dessine</strong> ta page sur une feuille : où vont le menu, le titre, les images ?</li><li><strong>Crée les dossiers</strong> : <code>css</code>, <code>images</code>, <code>pages</code>.</li><li><strong>Copie le squelette</strong> dans <code>index.html</code> (fiche 2).</li><li><strong>Écris tout le contenu</strong> en HTML, sans t'occuper du style.</li><li><strong>Relie le fichier CSS</strong> (fiche 6).</li><li><strong>Ajoute le style</strong> petit à petit : couleurs, puis espaces, puis position.</li><li><strong>Teste</strong> en rétrécissant la fenêtre, puis avec la touche <kbd>Tab</kbd>.</li></ol><h3>Ça ne marche pas ? C'est normal, ça arrive à tout le monde !</h3><table><tr><th scope="col">Problème</th><th scope="col">À vérifier</th></tr><tr><td>Rien ne change</td><td>Fichier enregistré ? Page rechargée avec F5 ?</td></tr><tr><td>Aucun style ne s'affiche</td><td>Le chemin du fichier dans <code>&lt;link&gt;</code></td></tr><tr><td>Une règle CSS est ignorée</td><td>Le <code>;</code> à la fin de la ligne d'avant, les accolades <code>{ }</code>, le point ou le dièse</td></tr><tr><td>L'image ne s'affiche pas</td><td>Le chemin, les majuscules et la fin du nom (.jpg, .png)</td></tr><tr><td>La page est toute décalée</td><td>Une balise qui n'est pas fermée</td></tr></table><p><strong>L'outil magique :</strong> clic droit sur un élément, puis « Inspecter ». Tu vois son HTML et son CSS, et tu peux les modifier pour essayer. Rien n'est enregistré : avec F5, tout revient comme avant.</p><p class="retenir"><strong>À retenir :</strong> change une seule chose à la fois, puis regarde le résultat.</p><div class="jeu"><p><strong>À toi de jouer :</strong> crée une mini-page sur ta voiture préférée : un titre, une photo, un texte, un tableau de 3 lignes et un lien. Puis choisis 3 styles.</p><details><summary>Voir la réponse</summary><p>Il n'y a pas une seule bonne réponse. Coche ce que tu as réussi :</p><ul><li>la page s'affiche avec les accents ;</li><li>l'image a un texte <code>alt</code> ;</li><li>le lien fonctionne ;</li><li>tu as utilisé un sélecteur de balise, une classe et un id ;</li><li>tu sais expliquer chaque ligne.</li></ul></details></div>
+<p><a href="#sommaire">Retour au sommaire</a></p>
+</section>
+</body>
+</html>
