@@ -1,3 +1,8 @@
+/* La photo de fond couvre tout l'écran, même si la page est courte */
+html {
+	min-height: 100%;
+}
+
 body {
 	background: url(pexels-dante-juhasz-62201650-15787585.jpg);
 	background-size: cover;
@@ -6,7 +11,7 @@ body {
 }
 
 #bloc_page {
-	width: 900px;
+	max-width: 900px; /* 900px au maximum, moins si l'écran est plus petit */
 	margin: auto;
 	color: white;
 }
@@ -20,13 +25,13 @@ h3 {
 	margin: 10px 0;
 	text-shadow: 0 1px 0 #FFFFFF;
 	font-weight: normal;
-	font-size: 71px;
+	font-size: clamp(32px, 8vw, 71px); /* le titre s'adapte à la largeur de l'écran */
 }
 
 .zozo {
 	padding-left: 40px;
 	padding-top: 20px;
-	height: 85px;
+	min-height: 85px;
 	background: url();
 	font-size: 30px;
 	text-align: center;
@@ -41,7 +46,9 @@ h3 {
 	border-width: medium;
 	text-align: center;
 	width: 300px;
-	height: 130px;
+	max-width: 100%;
+	box-sizing: border-box;
+	min-height: 156px;
 	margin-top: 50px;
 	margin-left: auto;
 	margin-right: auto;
@@ -57,4 +64,22 @@ h3 {
 
 .para {
 	font-size: 20px;
+}
+
+/* Les images ne dépassent jamais de leur bloc */
+img {
+	max-width: 100%;
+	height: auto;
+}
+
+/* Petits écrans (téléphones) */
+@media (max-width: 600px) {
+	.zozo {
+		padding-left: 0;
+		font-size: 22px;
+	}
+
+	.para {
+		font-size: 18px;
+	}
 }
