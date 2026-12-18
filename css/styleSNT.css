@@ -1,51 +1,202 @@
 /* ==========================================================
-   FEUILLE DE STYLE DU SITE
+   FEUILLE DE STYLE DU SITE (commune aux 3 pages)
 
    Sommaire :
-   1. Sélecteurs d'élément      (body, h1, h3, img)
-   2. Pseudo-élément : le calque de la photo de fond (body::before)
-   3. Sélecteur d'identifiant   (#bloc_page)
-   4. Sélecteurs de classe      (.affichage, .fantome, .lien, .modeles,
-                                .para, .tableau_defilant, .zozo)
-   5. Adaptation aux petits écrans (@media)
+   1. Sélecteurs d'élément      (body, header, main, h1, img...)
+   2. Sélecteurs de classe      (.bouton, .colonnes, .modeles...)
+   3. Le calque de la photo de fond (.accueil::before)
+   4. Navigation au clavier     (:focus-visible, .evitement)
+   5. Adaptation à l'écran      (@media)
    ========================================================== */
 
 
 /* ==========================================================
    1. SÉLECTEURS D'ÉLÉMENT
    On écrit le nom de la balise : le style s'applique à
-   toutes les balises de ce type dans la page.
+   toutes les balises de ce type.
    ========================================================== */
 
-/* Toute la page : choix de la police */
+/* Toutes les boîtes : la taille comprend les marges intérieures et la bordure */
+* {
+	box-sizing: border-box;
+}
+
+/* La page est une colonne qui remplit l'écran :
+   le menu en haut, le contenu au milieu, le pied de page en bas */
 body {
-	/*background-color:gray;*/
-	font-family: 'Trebuchet MS', Arial, sans-serif; /* si la 1re police est absente, on prend la suivante */
-}
-
-/* Les grands titres */
-h1 {
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;  /* 100% de la hauteur de l'écran */
+	min-height: 100dvh; /* pareil, en tenant compte de la barre d'adresse des téléphones */
+	margin: 0;
+	font-family: 'Trebuchet MS', Arial, sans-serif;
+	line-height: 1.4;
 	color: white;
-	border-color: white;
+	background-color: #1A1A1A;
 }
 
-/* Le titre principal de la page */
-h3 {
-	margin: 10px 0;
-	text-shadow: 0 1px 0 #FFFFFF; /* ombre blanche, 1px vers le bas */
-	font-weight: normal;
-	font-size: clamp(32px, 8vw, 71px); /* 8% de la largeur de l'écran, entre 32px et 71px */
+header,
+footer {
+	background-color: black;
+	text-align: center;
 }
 
-/* Les images ne dépassent jamais de leur bloc */
+/* Le menu : une liste sans puces, affichée en ligne */
+nav ul {
+	display: flex;
+	justify-content: center;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+nav a {
+	display: block;
+	padding: 12px 20px;
+	text-decoration: none;
+}
+
+nav a:hover {
+	background-color: #444444;
+}
+
+/* La page où l'on se trouve est en rouge dans le menu */
+nav a[aria-current="page"] {
+	background-color: #B00020;
+}
+
+main {
+	flex: 1; /* prend toute la place entre le menu et le pied de page */
+	width: 100%;
+	max-width: 1100px;
+	margin: auto;
+	padding: 10px 20px;
+	display: flex;
+	flex-direction: column;
+	justify-content: center; /* centre le contenu en hauteur */
+}
+
+h1 {
+	margin: 0 0 10px;
+	font-size: clamp(24px, 5vw, 44px); /* 5% de la largeur de l'écran, entre 24px et 44px */
+	line-height: 1.2;
+}
+
+p,
+main ul {
+	margin: 0 0 10px;
+}
+
+a {
+	color: white;
+}
+
+figure {
+	margin: 0;
+	text-align: center;
+}
+
+/* Les photos s'adaptent à la largeur ET à la hauteur de l'écran */
 img {
-	max-width: 100%;
-	height: auto; /* garde les proportions de l'image */
+	width: 100%;
+	height: 40vh;      /* 40% de la hauteur de l'écran */
+	object-fit: cover; /* remplit la zone sans déformer la photo */
+	border-radius: 8px;
+}
+
+footer p {
+	margin: 0;
+	padding: 6px;
+	font-size: 13px;
 }
 
 
 /* ==========================================================
-   2. PSEUDO-ÉLÉMENT : LE CALQUE DE LA PHOTO DE FOND
+   2. SÉLECTEURS DE CLASSE (.)
+   Visent tous les éléments qui portent cette classe.
+   ========================================================== */
+
+/* Un lien qui ressemble à un bouton */
+.bouton {
+	display: inline-block;
+	margin: 5px;
+	padding: 12px 20px;
+	border-radius: 8px;
+	text-decoration: none;
+	background-color: #B00020;
+}
+
+.bouton:hover {
+	background-color: #800018;
+}
+
+/* Deux blocs côte à côte */
+.colonnes {
+	display: flex;
+	gap: 20px;
+	align-items: center;
+}
+
+/* La photo à côté du tableau, affichée seulement sur grand écran */
+.grand-ecran {
+	flex-shrink: 0; /* ne rétrécit pas au profit du tableau */
+	width: 35%;
+}
+
+/* Les deux photos de la 911 ont la même largeur */
+.photos figure {
+	flex: 1;
+}
+
+/* Le cadre de texte de la page d'accueil */
+.presentation {
+	max-width: 600px;
+	margin: auto;
+	padding: 20px;
+	border-radius: 8px;
+	text-align: center;
+	font-size: 20px;
+	background-color: rgba(0, 0, 0, 0.75); /* noir à 75% : on devine la photo derrière */
+}
+
+/* Le tableau des modèles */
+.modeles {
+	width: 100%;
+	border-collapse: collapse; /* colle les cases entre elles */
+	background-color: black;
+}
+
+.modeles caption {
+	padding: 6px;
+	font-size: 20px;
+	background-color: black;
+}
+
+.modeles th,
+.modeles td {
+	padding: 8px;
+	text-align: left;
+}
+
+.modeles th {
+	background-color: #B00020;
+}
+
+/* Une ligne sur deux est plus claire (even = lignes paires) */
+.modeles tbody tr:nth-child(even) {
+	background-color: #333333;
+}
+
+/* :target = l'élément visé par un lien vers la même page.
+   Après un clic sur href="#ligne-911", cette ligne devient jaune */
+.modeles tbody tr:target {
+	color: black;
+	background-color: #FFD500;
+}
+
+
+/* ==========================================================
+   3. LE CALQUE DE LA PHOTO DE FOND (page d'accueil)
 
    C'est quoi ?
    Un calque est une couche posée devant ou derrière le reste
@@ -55,156 +206,152 @@ img {
    tout seul : il n'y a rien à ajouter dans le HTML.
 
    À quoi ça sert ?
-   Si on met la photo directement sur "body", elle prend la
-   taille de la PAGE : elle est très agrandie quand la page est
-   longue, et peut se répéter quand la page est courte.
-   Avec ce calque, elle prend la taille de l'ÉCRAN :
-   - elle se redimensionne toute seule avec la fenêtre ;
-   - elle reste immobile quand on fait défiler le texte.
+   La photo prend la taille de l'ÉCRAN, et non celle de la page :
+   elle se redimensionne toute seule avec la fenêtre.
    ========================================================== */
 
-body::before {
+.accueil::before {
 	content: "";      /* obligatoire : sans cette ligne, le calque n'est pas créé */
-
-	position: fixed;  /* accroché à l'écran, et non à la page : il ne défile pas */
+	position: fixed;  /* accroché à l'écran, et non à la page */
 	top: 0;           /* il commence tout en haut... */
 	left: 0;          /* ...et tout à gauche de l'écran */
 	width: 100%;      /* il occupe toute la largeur... */
 	height: 100%;     /* ...et toute la hauteur de l'écran */
-
 	z-index: -1;      /* ordre des couches : -1 le place derrière le texte */
 
-	/* La photo :
-	   - "../" remonte d'un dossier (on est dans css/) avant d'entrer dans images/
-	   - center    : la photo est centrée
-	   - cover     : elle remplit tout le calque sans être déformée (les bords peuvent être coupés)
-	   - no-repeat : elle n'est affichée qu'une seule fois */
+	/* center = centrée ; cover = remplit tout sans déformer ; no-repeat = une seule fois */
 	background: url(../images/pexels-dante-juhasz-62201650-15787585.jpg) center / cover no-repeat;
 }
 
 
 /* ==========================================================
-   3. SÉLECTEUR D'IDENTIFIANT (#)
-   Vise l'élément qui porte cet id. Un id est unique :
-   il ne sert qu'une seule fois par page.
+   4. NAVIGATION AU CLAVIER
+   Tab : lien suivant, Maj+Tab : lien précédent, Entrée : ouvrir
    ========================================================== */
 
-/* Le bloc qui contient toute la page : <div id="bloc_page"> */
-#bloc_page {
-	max-width: 900px; /* 900px au maximum, moins si l'écran est plus petit */
-	margin: auto;     /* centre le bloc dans la page */
-	color: white;
+/* Le lien sélectionné au clavier est entouré en jaune */
+a:focus-visible {
+	outline: 3px solid #FFD500;
+	outline-offset: -3px; /* trait dessiné à l'intérieur, pour rester visible */
 }
 
+/* Le contenu visé par "Aller au contenu" n'a pas besoin de cadre */
+main:focus {
+	outline: none;
+}
 
-/* ==========================================================
-   4. SÉLECTEURS DE CLASSE (.)
-   Visent tous les éléments qui portent cette classe.
-   Une classe peut servir plusieurs fois dans la page.
-   ========================================================== */
-
-/* Le cadre blanc centré */
-.affichage {
-	border: 1px solid white;
-	border-width: medium;   /* remplace le 1px de la ligne du dessus */
-	text-align: center;
-	width: 300px;
-	max-width: 100%;        /* ne dépasse pas d'un écran plus étroit que 300px */
-	box-sizing: border-box; /* la bordure et la marge intérieure sont comprises dans la taille */
-	min-height: 156px;      /* hauteur minimale : le cadre grandit si le texte est long */
-	margin-top: 50px;
-	margin-left: auto;      /* marges gauche et droite automatiques : cadre centré */
-	margin-right: auto;
-	vertical-align: middle;
-	padding-top: 20px;
-	font-size: 33px;
+/* Le lien "Aller au contenu" est caché au-dessus de l'écran... */
+.evitement {
+	position: absolute;
+	top: -100px;
+	left: 0;
+	padding: 12px 20px;
+	color: black;
 	background-color: white;
 }
 
-/* Un bloc vide, qui sert à créer un espace */
-.fantome {
-	margin-top: 50px
-}
-
-/* Le paragraphe qui contient un lien vers un autre site */
-.lien {
-	color: #FFFFFF
-}
-
-/* Le tableau des modèles Porsche : <table class="modeles"> */
-.modeles {
-	width: 100%;
-	border-collapse: collapse;             /* colle les cases entre elles, sans espace */
-	background-color: rgba(0, 0, 0, 0.75); /* noir à 75% : on devine la photo derrière */
-}
-
-/* Le titre du tableau */
-.modeles caption {
-	padding: 10px;
-	font-size: 24px;
-	background-color: rgba(0, 0, 0, 0.75);
-}
-
-/* Toutes les cases : titres (th) et contenu (td) */
-.modeles th,
-.modeles td {
-	padding: 12px;
-	text-align: left;
-}
-
-/* La ligne d'en-tête, en rouge */
-.modeles th {
-	background-color: #B00020;
-}
-
-/* Une ligne sur deux est plus claire (even = lignes paires) */
-.modeles tbody tr:nth-child(even) {
-	background-color: rgba(255, 255, 255, 0.15);
-}
-
-/* Un paragraphe écrit un peu plus gros */
-.para {
-	font-size: 20px;
-}
-
-/* Le bloc autour du tableau : si l'écran est trop étroit,
-   on fait défiler le tableau sans élargir la page */
-.tableau_defilant {
-	margin-top: 20px;
-	overflow-x: auto;
-}
-
-/* La grande phrase centrée en bas de page */
-.zozo {
-	padding-left: 40px;
-	padding-top: 20px;
-	min-height: 85px;
-	background: url(); /* vide : aucune image de fond pour l'instant */
-	font-size: 30px;
-	text-align: center;
+/* ...et apparaît quand on le sélectionne avec la touche Tab */
+.evitement:focus {
+	top: 0;
 }
 
 
 /* ==========================================================
-   5. ADAPTATION AUX PETITS ÉCRANS
-   Ces styles ne s'appliquent que si l'écran fait 600px de
-   large ou moins (téléphones). Ils doivent rester à la fin
-   du fichier pour remplacer les styles écrits plus haut.
+   5. ADAPTATION À L'ÉCRAN
+   Ces styles remplacent ceux du dessus sur les petits écrans :
+   ils doivent rester à la fin du fichier.
    ========================================================== */
 
+/* Écrans étroits : tablettes et téléphones */
+@media (max-width: 800px) {
+	.grand-ecran {
+		display: none; /* on garde la place pour le tableau */
+	}
+}
+
+/* Téléphones */
 @media (max-width: 600px) {
-	.modeles th,
-	.modeles td {
-		padding: 8px;
+	body {
 		font-size: 14px;
 	}
 
-	.para {
-		font-size: 18px;
+	main {
+		padding: 6px 10px;
 	}
 
-	.zozo {
-		padding-left: 0;
+	nav a {
+		padding: 10px 14px;
+	}
+
+	img {
+		height: 25vh;
+	}
+
+	.presentation {
+		font-size: 17px;
+	}
+
+	.modeles th,
+	.modeles td {
+		padding: 4px 6px;
+		font-size: 13px;
+		line-height: 1.2;
+	}
+}
+
+/* Très petits téléphones : on cache la 3e colonne du tableau (Type) pour que tout tienne */
+@media (max-width: 360px) {
+	.modeles th:nth-child(3),
+	.modeles td:nth-child(3) {
+		display: none;
+	}
+}
+
+/* Écrans peu hauts : téléphones tenus à l'horizontale */
+@media (max-height: 500px) {
+	body {
+		font-size: 13px;
+		line-height: 1.2;
+	}
+
+	main {
+		padding: 4px 20px;
+	}
+
+	h1 {
+		margin-bottom: 4px;
 		font-size: 22px;
+	}
+
+	p,
+	main ul {
+		margin-bottom: 4px;
+	}
+
+	nav a {
+		padding: 6px 20px;
+	}
+
+	footer p {
+		padding: 2px;
+	}
+
+	img {
+		height: 30vh;
+	}
+
+	.presentation {
+		padding: 10px;
+		font-size: 16px;
+	}
+
+	.modeles caption {
+		padding: 2px;
+		font-size: 15px;
+	}
+
+	.modeles th,
+	.modeles td {
+		padding: 3px 8px;
 	}
 }

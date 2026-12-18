@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Historique - Porsche</title>
+    <link rel="stylesheet" href="../css/styleSNT.css">
+</head>
+
+<body>
+
+    <!-- Lien pour le clavier : il apparaît quand on appuie sur Tab -->
+    <a class="evitement" href="#contenu">Aller au contenu</a>
+
+    <!-- L'en-tête : le menu, identique sur les 3 pages -->
+    <header>
+        <nav aria-label="Menu principal">
+            <ul>
+                <li><a href="../index.html">Accueil</a></li>
+                <li><a href="historique.html" aria-current="page">Historique</a></li>
+                <li><a href="porsche-911.html">La 911</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Le contenu principal de la page -->
+    <main id="contenu" tabindex="-1">
+        <h1>L'histoire de Porsche</h1>
+
+        <div class="colonnes">
+            <div>
+                <p>Ferdinand Porsche crée son entreprise en 1931. Pendant la Seconde Guerre mondiale, elle
+                    participe à l'effort de guerre allemand. En 1948, la 356 lance la marque.</p>
+
+                <!-- Un lien vers la même page : # suivi de l'id de l'élément visé -->
+                <p><a href="#ligne-911">Montrer la 911 dans le tableau</a></p>
+
+                <!-- Le tableau : tr = une ligne, th = une case de titre, td = une case normale -->
+                <table class="modeles">
+                    <caption>Les modèles emblématiques</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Modèle</th>
+                            <th scope="col">Année</th>
+                            <th scope="col">Type</th>
+                            <th scope="col">Pourquoi elle est célèbre</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>356</td>
+                            <td>1948</td>
+                            <td>Sportive</td>
+                            <td>La première voiture à porter le nom Porsche</td>
+                        </tr>
+                        <tr id="ligne-911"> <!-- L'id visé par le lien du dessus -->
+                            <td>911</td>
+                            <td>1964</td>
+                            <td>Sportive</td>
+                            <td>La plus connue, toujours produite</td>
+                        </tr>
+                        <tr>
+                            <td>917</td>
+                            <td>1969</td>
+                            <td>Course</td>
+                            <td>Première victoire de Porsche au Mans, en 1970</td>
+                        </tr>
+                        <tr>
+                            <td>Cayenne</td>
+                            <td>2002</td>
+                            <td>SUV</td>
+                            <td>Le premier SUV de la marque</td>
+                        </tr>
+                        <tr>
+                            <td>Taycan</td>
+                            <td>2019</td>
+                            <td>Électrique</td>
+                            <td>La première Porsche 100 % électrique de série</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <figure class="grand-ecran">
+                <img src="../images/porsche-356.jpg" alt="Porsche 356 beige de 1953, carrosserie ancienne et arrondie, vue de face">
+                <figcaption>Une Porsche 356 de 1953</figcaption>
+            </figure>
+        </div>
+    </main>
+
+    <!-- Le pied de page : l'auteur de la photo -->
+    <footer>
+        <p>Photo : Charles, <a href="https://commons.wikimedia.org/wiki/File:Porsche_356_1300_Coup%C3%A9_(1953)_(55673526236).jpg">Wikimedia Commons</a> (CC0)</p>
+    </footer>
+
+</body>
+
+</html>

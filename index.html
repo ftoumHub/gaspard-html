@@ -1,97 +1,47 @@
-<!DOCTYPE html> <!--On indique que c'est un document html-->
-
-<html lang='fr'>
-<!--C'est la tête-->
+<!DOCTYPE html>
+<html lang="fr">
 
 <head>
-    <title>Mon site</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Accueil - Porsche</title>
     <link rel="stylesheet" href="css/styleSNT.css">
 </head>
-<!--C'est le corps de la page-->
 
-<body>
+<!-- La classe "accueil" ajoute la photo de fond (voir le calque dans le CSS) -->
+<body class="accueil">
 
-    <div id="bloc_page">
+    <!-- Lien pour le clavier : il apparaît quand on appuie sur Tab -->
+    <a class="evitement" href="#contenu">Aller au contenu</a>
 
-        <h3>Le monde de l'automobile chez Porsche</h3> <!--Un titre de niveau h3-->
+    <!-- L'en-tête : le menu, identique sur les 3 pages -->
+    <header>
+        <nav aria-label="Menu principal">
+            <ul>
+                <li><a href="index.html" aria-current="page">Accueil</a></li>
+                <li><a href="pages/historique.html">Historique</a></li>
+                <li><a href="pages/porsche-911.html">La 911</a></li>
+            </ul>
+        </nav>
+    </header>
 
-        <!--Le tableau des modèles : tr = une ligne, th = une case de titre, td = une case normale-->
-        <div class="tableau_defilant">
-            <table class="modeles">
-                <caption>Les modèles emblématiques</caption>
-                <thead> <!--L'en-tête du tableau-->
-                    <tr>
-                        <th>Modèle</th>
-                        <th>Année</th>
-                        <th>Type</th>
-                        <th>Pourquoi elle est célèbre</th>
-                    </tr>
-                </thead>
-                <tbody> <!--Le contenu du tableau-->
-                    <tr>
-                        <td>356</td>
-                        <td>1948</td>
-                        <td>Sportive</td>
-                        <td>La première voiture à porter le nom Porsche</td>
-                    </tr>
-                    <tr>
-                        <td>911</td>
-                        <td>1964</td>
-                        <td>Sportive</td>
-                        <td>La plus connue, toujours produite</td>
-                    </tr>
-                    <tr>
-                        <td>917</td>
-                        <td>1969</td>
-                        <td>Course</td>
-                        <td>Première victoire de Porsche au Mans, en 1970</td>
-                    </tr>
-                    <tr>
-                        <td>Cayenne</td>
-                        <td>2002</td>
-                        <td>SUV</td>
-                        <td>Le premier SUV de la marque</td>
-                    </tr>
-                    <tr>
-                        <td>Taycan</td>
-                        <td>2019</td>
-                        <td>Électrique</td>
-                        <td>La première Porsche 100 % électrique de série</td>
-                    </tr>
-                </tbody>
-            </table>
+    <!-- Le contenu principal de la page -->
+    <main id="contenu" tabindex="-1">
+        <div class="presentation">
+            <h1>Porsche</h1>
+            <p>Porsche est une marque allemande de voitures de sport, créée en 1931 à Stuttgart.</p>
+            <p>Découvrez son histoire et la voiture qui a tout changé : la 911.</p>
+            <p>
+                <a class="bouton" href="pages/historique.html">Voir l'historique</a>
+                <a class="bouton" href="pages/porsche-911.html">Découvrir la 911</a>
+            </p>
         </div>
-        <p> On peut mettre des liens vers ma page <a href="mapage.html">Cliquez ici</a></p>
+    </main>
 
-        <p class=para> C'est la séparation du <em> fond </em>(le texte) et de la <em> forme</em> (comment va apparaître
-            le texte)</p>
-
-        <hr> <!-- C'est une séparation-->
-
-        <div class=fantome> <!--Un bloc vide-->
-
-        </div>
-
-        <p> On peut mettre des liens vers d'autres pages <a href="pages/page1.html">Cliquez ici</a></p>
-
-        <hr>
-
-        <p class="lien">Ou d'autres sites<a href="http://www.google.fr"> là </a></p>
-
-
-        <section class="image"> <!--Un bloc pour afficher une image-->
-            On peut aussi ajouter des images !
-            <img src="photo1.jpg" alt="newyork" id="newyork">
-        </section>
-
-        <div class="zozo">On peut faire des choses assez marrantes avec le fichier de style CSS !</div>
-
-        <hr>
-
-        <p> La même page sans un fichier de style ! <a href="pages/index_Sans_CSS.html">Cliquez ici</a></p>
-    </div>
+    <!-- Le pied de page : l'auteur de la photo -->
+    <footer>
+        <p>Photo : Dante Juhasz, <a href="https://www.pexels.com/photo/15787585/">Pexels</a></p>
+    </footer>
 
 </body>
 
