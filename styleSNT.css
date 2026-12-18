@@ -1,0 +1,60 @@
+body {
+	background: url(pexels-dante-juhasz-62201650-15787585.jpg);
+	background-size: cover;
+	/*background-color:gray;*/
+	font-family: 'Trebuchet MS', Arial, sans-serif;
+}
+
+#bloc_page {
+	width: 900px;
+	margin: auto;
+	color: white;
+}
+
+h1 {
+	color: white;
+	border-color: white;
+}
+
+h3 {
+	margin: 10px 0;
+	text-shadow: 0 1px 0 #FFFFFF;
+	font-weight: normal;
+	font-size: 71px;
+}
+
+.zozo {
+	padding-left: 40px;
+	padding-top: 20px;
+	height: 85px;
+	background: url();
+	font-size: 30px;
+	text-align: center;
+}
+
+.fantome {
+	margin-top: 50px
+}
+
+.affichage {
+	border: 1px solid white;
+	border-width: medium;
+	text-align: center;
+	width: 300px;
+	height: 130px;
+	margin-top: 50px;
+	margin-left: auto;
+	margin-right: auto;
+	vertical-align: middle;
+	padding-top: 20px;
+	font-size: 33px;
+	background-color: white;
+}
+
+.lien {
+	color: #FFFFFF
+}
+
+.para {
+	font-size: 20px;
+}
