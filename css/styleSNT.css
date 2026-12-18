@@ -5,7 +5,8 @@
    1. Sélecteurs d'élément      (body, h1, h3, img)
    2. Pseudo-élément : le calque de la photo de fond (body::before)
    3. Sélecteur d'identifiant   (#bloc_page)
-   4. Sélecteurs de classe      (.affichage, .fantome, .lien, .para, .zozo)
+   4. Sélecteurs de classe      (.affichage, .fantome, .lien, .modeles,
+                                .para, .tableau_defilant, .zozo)
    5. Adaptation aux petits écrans (@media)
    ========================================================== */
 
@@ -130,9 +131,47 @@ body::before {
 	color: #FFFFFF
 }
 
+/* Le tableau des modèles Porsche : <table class="modeles"> */
+.modeles {
+	width: 100%;
+	border-collapse: collapse;             /* colle les cases entre elles, sans espace */
+	background-color: rgba(0, 0, 0, 0.75); /* noir à 75% : on devine la photo derrière */
+}
+
+/* Le titre du tableau */
+.modeles caption {
+	padding: 10px;
+	font-size: 24px;
+	background-color: rgba(0, 0, 0, 0.75);
+}
+
+/* Toutes les cases : titres (th) et contenu (td) */
+.modeles th,
+.modeles td {
+	padding: 12px;
+	text-align: left;
+}
+
+/* La ligne d'en-tête, en rouge */
+.modeles th {
+	background-color: #B00020;
+}
+
+/* Une ligne sur deux est plus claire (even = lignes paires) */
+.modeles tbody tr:nth-child(even) {
+	background-color: rgba(255, 255, 255, 0.15);
+}
+
 /* Un paragraphe écrit un peu plus gros */
 .para {
 	font-size: 20px;
+}
+
+/* Le bloc autour du tableau : si l'écran est trop étroit,
+   on fait défiler le tableau sans élargir la page */
+.tableau_defilant {
+	margin-top: 20px;
+	overflow-x: auto;
 }
 
 /* La grande phrase centrée en bas de page */
@@ -154,6 +193,12 @@ body::before {
    ========================================================== */
 
 @media (max-width: 600px) {
+	.modeles th,
+	.modeles td {
+		padding: 8px;
+		font-size: 14px;
+	}
+
 	.para {
 		font-size: 18px;
 	}
