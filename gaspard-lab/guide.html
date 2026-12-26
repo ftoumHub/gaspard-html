@@ -49,8 +49,8 @@ details { margin: 14px 0; }
 <p>À la fin, ton dossier ressemblera à ça :</p><pre><code>mon-site/
     images/
     index.html
-    historique.html
-    porsche-911.html
+    page1.html
+    page2.html
     style.css</code></pre>
 <p><a href="#sommaire">Retour aux étapes</a></p>
 </section>
@@ -243,9 +243,9 @@ img {
 <p class="lire">Pour réviser : <a href="../porsche-v0/documents/fiches.html#fiche-4">fiche 4 : les liens</a> et <a href="../porsche-v0/documents/fiches.html#fiche-8">fiche 8 : organiser la page</a></p>
 <p>Dans <code>index.html</code>, ajoute le menu juste après <code>&lt;body&gt;</code> :</p><pre><code>&lt;nav&gt;
     &lt;a href=&quot;index.html&quot;&gt;Accueil&lt;/a&gt;
-    &lt;a href=&quot;historique.html&quot;&gt;Historique&lt;/a&gt;
-    &lt;a href=&quot;porsche-911.html&quot;&gt;La 911&lt;/a&gt;
-&lt;/nav&gt;</code></pre><p>Ajoute aussi un lien sous l'image, avant <code>&lt;/main&gt;</code> :</p><pre><code>&lt;p&gt;&lt;a href=&quot;historique.html&quot;&gt;Voir l&#x27;historique&lt;/a&gt;&lt;/p&gt;</code></pre><p>Puis ajoute à la fin de <code>style.css</code> :</p><pre><code>nav {
+    &lt;a href=&quot;page1.html&quot;&gt;Historique&lt;/a&gt;
+    &lt;a href=&quot;page2.html&quot;&gt;La 911&lt;/a&gt;
+&lt;/nav&gt;</code></pre><p>Ajoute aussi un lien sous l'image, avant <code>&lt;/main&gt;</code> :</p><pre><code>&lt;p&gt;&lt;a href=&quot;page1.html&quot;&gt;Voir l&#x27;historique&lt;/a&gt;&lt;/p&gt;</code></pre><p>Puis ajoute à la fin de <code>style.css</code> :</p><pre><code>nav {
     padding: 20px;
     text-align: center;
     background-color: darkred;
@@ -300,15 +300,15 @@ nav a {
 &lt;body&gt;
     &lt;nav&gt;
         &lt;a href=&quot;index.html&quot;&gt;Accueil&lt;/a&gt;
-        &lt;a href=&quot;historique.html&quot;&gt;Historique&lt;/a&gt;
-        &lt;a href=&quot;porsche-911.html&quot;&gt;La 911&lt;/a&gt;
+        &lt;a href=&quot;page1.html&quot;&gt;Historique&lt;/a&gt;
+        &lt;a href=&quot;page2.html&quot;&gt;La 911&lt;/a&gt;
     &lt;/nav&gt;
 
     &lt;main&gt;
         &lt;h1&gt;Porsche&lt;/h1&gt;
         &lt;p&gt;Une marque &lt;strong&gt;allemande&lt;/strong&gt; de voitures de sport.&lt;/p&gt;
         &lt;img src=&quot;images/porsche-356.jpg&quot; alt=&quot;Porsche 356 beige vue de face&quot;&gt;
-        &lt;p&gt;&lt;a href=&quot;historique.html&quot;&gt;Voir l&#x27;historique&lt;/a&gt;&lt;/p&gt;
+        &lt;p&gt;&lt;a href=&quot;page1.html&quot;&gt;Voir l&#x27;historique&lt;/a&gt;&lt;/p&gt;
     &lt;/main&gt;
 &lt;/body&gt;
 
@@ -325,15 +325,15 @@ nav a {
 &lt;body&gt;
     &lt;nav&gt;
         &lt;a href=&quot;index.html&quot;&gt;Accueil&lt;/a&gt;
-        &lt;a href=&quot;historique.html&quot;&gt;Historique&lt;/a&gt;
-        &lt;a href=&quot;porsche-911.html&quot;&gt;La 911&lt;/a&gt;
+        &lt;a href=&quot;page1.html&quot;&gt;Historique&lt;/a&gt;
+        &lt;a href=&quot;page2.html&quot;&gt;La 911&lt;/a&gt;
     &lt;/nav&gt;
 
     &lt;main&gt;
         &lt;h1&gt;Porsche&lt;/h1&gt;
         &lt;p&gt;Une marque &lt;strong&gt;allemande&lt;/strong&gt; de voitures de sport.&lt;/p&gt;
         &lt;img src=&quot;images/porsche-356.jpg&quot; alt=&quot;Porsche 356 beige vue de face&quot;&gt;
-        &lt;p&gt;&lt;a href=&quot;historique.html&quot;&gt;Voir l&#x27;historique&lt;/a&gt;&lt;/p&gt;
+        &lt;p&gt;&lt;a href=&quot;page1.html&quot;&gt;Voir l&#x27;historique&lt;/a&gt;&lt;/p&gt;
     &lt;/main&gt;
 &lt;/body&gt;
 
@@ -377,7 +377,7 @@ nav a {
 <section id="etape-6">
 <h2>Étape 6 : La page Historique (10 min)</h2>
 <p class="lire">Pour réviser : <a href="../porsche-v0/documents/fiches.html#fiche-5">fiche 5 : les tableaux</a></p>
-<ol><li>Fais une copie de <code>index.html</code> et nomme-la <code>historique.html</code>. Le menu et le lien vers le CSS sont déjà dedans !</li><li>Dans la copie, change le titre de l'onglet : <code>&lt;title&gt;Historique&lt;/title&gt;</code>.</li><li>Efface tout ce qui est entre <code>&lt;main&gt;</code> et <code>&lt;/main&gt;</code>, et mets ceci à la place :</li></ol><pre><code>&lt;h1&gt;L&#x27;histoire de Porsche&lt;/h1&gt;
+<ol><li>Fais une copie de <code>index.html</code> et nomme-la <code>page1.html</code>. Le menu et le lien vers le CSS sont déjà dedans !</li><li>Dans la copie, change le titre de l'onglet : <code>&lt;title&gt;Historique&lt;/title&gt;</code>.</li><li>Efface tout ce qui est entre <code>&lt;main&gt;</code> et <code>&lt;/main&gt;</code>, et mets ceci à la place :</li></ol><pre><code>&lt;h1&gt;L&#x27;histoire de Porsche&lt;/h1&gt;
 &lt;p&gt;Ferdinand Porsche crée son entreprise en 1931.&lt;/p&gt;
 
 &lt;table&gt;
@@ -474,8 +474,8 @@ th {
 &lt;body&gt;
     &lt;nav&gt;
         &lt;a href=&quot;index.html&quot;&gt;Accueil&lt;/a&gt;
-        &lt;a href=&quot;historique.html&quot;&gt;Historique&lt;/a&gt;
-        &lt;a href=&quot;porsche-911.html&quot;&gt;La 911&lt;/a&gt;
+        &lt;a href=&quot;page1.html&quot;&gt;Historique&lt;/a&gt;
+        &lt;a href=&quot;page2.html&quot;&gt;La 911&lt;/a&gt;
     &lt;/nav&gt;
 
     &lt;main&gt;
@@ -508,7 +508,7 @@ th {
 &lt;/body&gt;
 
 &lt;/html&gt;
-"></iframe><p class="retenir"><strong>Change et regarde :</strong> enlève la ligne <code>border-collapse: collapse;</code>, recharge, puis remets-la. Qu'est-ce qui change entre les cases ?</p><div class="jeu"><p><strong>Question :</strong> comment ajouter la Taycan, électrique, sortie en 2019 ?</p><details><summary>Voir la réponse</summary><p>On copie une ligne entière, de <code>&lt;tr&gt;</code> à <code>&lt;/tr&gt;</code>, et on change les trois textes.</p></details></div><details><summary>Perdu ? Compare avec le fichier complet</summary><p class="nom">historique.html</p><pre><code>&lt;!DOCTYPE html&gt;
+"></iframe><p class="retenir"><strong>Change et regarde :</strong> enlève la ligne <code>border-collapse: collapse;</code>, recharge, puis remets-la. Qu'est-ce qui change entre les cases ?</p><div class="jeu"><p><strong>Question :</strong> comment ajouter la Taycan, électrique, sortie en 2019 ?</p><details><summary>Voir la réponse</summary><p>On copie une ligne entière, de <code>&lt;tr&gt;</code> à <code>&lt;/tr&gt;</code>, et on change les trois textes.</p></details></div><details><summary>Perdu ? Compare avec le fichier complet</summary><p class="nom">page1.html</p><pre><code>&lt;!DOCTYPE html&gt;
 &lt;html lang=&quot;fr&quot;&gt;
 
 &lt;head&gt;
@@ -520,8 +520,8 @@ th {
 &lt;body&gt;
     &lt;nav&gt;
         &lt;a href=&quot;index.html&quot;&gt;Accueil&lt;/a&gt;
-        &lt;a href=&quot;historique.html&quot;&gt;Historique&lt;/a&gt;
-        &lt;a href=&quot;porsche-911.html&quot;&gt;La 911&lt;/a&gt;
+        &lt;a href=&quot;page1.html&quot;&gt;Historique&lt;/a&gt;
+        &lt;a href=&quot;page2.html&quot;&gt;La 911&lt;/a&gt;
     &lt;/nav&gt;
 
     &lt;main&gt;
@@ -607,7 +607,7 @@ th {
 <section id="etape-7">
 <h2>Étape 7 : La page 911 (15 min)</h2>
 <p class="lire">Pour réviser : <a href="../porsche-v0/documents/fiches.html#fiche-3">fiche 3 : les listes</a> et <a href="../porsche-v0/documents/fiches.html#fiche-8">fiche 8 : mettre côte à côte</a></p>
-<ol><li>Fais une nouvelle copie de <code>index.html</code> et nomme-la <code>porsche-911.html</code>.</li><li>Change le titre de l'onglet : <code>&lt;title&gt;La 911&lt;/title&gt;</code>.</li><li>Remplace le contenu de <code>&lt;main&gt;</code> par un titre, un texte et une liste :</li></ol><pre><code>&lt;h1&gt;La 911&lt;/h1&gt;
+<ol><li>Fais une nouvelle copie de <code>index.html</code> et nomme-la <code>page2.html</code>.</li><li>Change le titre de l'onglet : <code>&lt;title&gt;La 911&lt;/title&gt;</code>.</li><li>Remplace le contenu de <code>&lt;main&gt;</code> par un titre, un texte et une liste :</li></ol><pre><code>&lt;h1&gt;La 911&lt;/h1&gt;
 &lt;p&gt;C&#x27;est la Porsche la plus connue.&lt;/p&gt;
 &lt;ul&gt;
     &lt;li&gt;Son moteur est à l&#x27;arrière.&lt;/li&gt;
@@ -700,8 +700,8 @@ footer {
 &lt;body&gt;
     &lt;nav&gt;
         &lt;a href=&quot;index.html&quot;&gt;Accueil&lt;/a&gt;
-        &lt;a href=&quot;historique.html&quot;&gt;Historique&lt;/a&gt;
-        &lt;a href=&quot;porsche-911.html&quot;&gt;La 911&lt;/a&gt;
+        &lt;a href=&quot;page1.html&quot;&gt;Historique&lt;/a&gt;
+        &lt;a href=&quot;page2.html&quot;&gt;La 911&lt;/a&gt;
     &lt;/nav&gt;
 
     &lt;main&gt;
@@ -730,7 +730,7 @@ footer {
 &lt;/body&gt;
 
 &lt;/html&gt;
-"></iframe><p class="retenir"><strong>Change et regarde :</strong> change <code>gap: 20px</code> en <code>gap: 100px</code>. À quoi sert <code>gap</code> ?</p><div class="jeu"><p><strong>Question :</strong> pourquoi met-on <code>display: flex</code> sur la grande boîte, et pas sur les photos ?</p><details><summary>Voir la réponse</summary><p>Parce que flex range les enfants de la boîte qui le reçoit. On le met donc sur le parent.</p></details></div><details><summary>Perdu ? Compare avec le fichier complet</summary><p class="nom">porsche-911.html</p><pre><code>&lt;!DOCTYPE html&gt;
+"></iframe><p class="retenir"><strong>Change et regarde :</strong> change <code>gap: 20px</code> en <code>gap: 100px</code>. À quoi sert <code>gap</code> ?</p><div class="jeu"><p><strong>Question :</strong> pourquoi met-on <code>display: flex</code> sur la grande boîte, et pas sur les photos ?</p><details><summary>Voir la réponse</summary><p>Parce que flex range les enfants de la boîte qui le reçoit. On le met donc sur le parent.</p></details></div><details><summary>Perdu ? Compare avec le fichier complet</summary><p class="nom">page2.html</p><pre><code>&lt;!DOCTYPE html&gt;
 &lt;html lang=&quot;fr&quot;&gt;
 
 &lt;head&gt;
@@ -742,8 +742,8 @@ footer {
 &lt;body&gt;
     &lt;nav&gt;
         &lt;a href=&quot;index.html&quot;&gt;Accueil&lt;/a&gt;
-        &lt;a href=&quot;historique.html&quot;&gt;Historique&lt;/a&gt;
-        &lt;a href=&quot;porsche-911.html&quot;&gt;La 911&lt;/a&gt;
+        &lt;a href=&quot;page1.html&quot;&gt;Historique&lt;/a&gt;
+        &lt;a href=&quot;page2.html&quot;&gt;La 911&lt;/a&gt;
     &lt;/nav&gt;
 
     &lt;main&gt;
@@ -834,7 +834,7 @@ footer {
 <section id="etape-8">
 <h2>Étape 8 : Le bouton (5 min)</h2>
 <p class="lire">Pour réviser : <a href="../porsche-v0/documents/fiches.html#fiche-6">fiche 6 : les classes</a></p>
-<p>Dans <code>index.html</code>, ajoute une classe au lien qui est sous l'image :</p><pre><code>&lt;p&gt;&lt;a class=&quot;bouton&quot; href=&quot;historique.html&quot;&gt;Voir l&#x27;historique&lt;/a&gt;&lt;/p&gt;</code></pre><p>Et à la fin de <code>style.css</code> :</p><pre><code>.bouton {
+<p>Dans <code>index.html</code>, ajoute une classe au lien qui est sous l'image :</p><pre><code>&lt;p&gt;&lt;a class=&quot;bouton&quot; href=&quot;page1.html&quot;&gt;Voir l&#x27;historique&lt;/a&gt;&lt;/p&gt;</code></pre><p>Et à la fin de <code>style.css</code> :</p><pre><code>.bouton {
     padding: 12px 20px;
     border-radius: 8px;
     background-color: darkred;
@@ -922,15 +922,15 @@ footer {
 &lt;body&gt;
     &lt;nav&gt;
         &lt;a href=&quot;index.html&quot;&gt;Accueil&lt;/a&gt;
-        &lt;a href=&quot;historique.html&quot;&gt;Historique&lt;/a&gt;
-        &lt;a href=&quot;porsche-911.html&quot;&gt;La 911&lt;/a&gt;
+        &lt;a href=&quot;page1.html&quot;&gt;Historique&lt;/a&gt;
+        &lt;a href=&quot;page2.html&quot;&gt;La 911&lt;/a&gt;
     &lt;/nav&gt;
 
     &lt;main&gt;
         &lt;h1&gt;Porsche&lt;/h1&gt;
         &lt;p&gt;Une marque &lt;strong&gt;allemande&lt;/strong&gt; de voitures de sport.&lt;/p&gt;
         &lt;img src=&quot;images/porsche-356.jpg&quot; alt=&quot;Porsche 356 beige vue de face&quot;&gt;
-        &lt;p&gt;&lt;a class=&quot;bouton&quot; href=&quot;historique.html&quot;&gt;Voir l&#x27;historique&lt;/a&gt;&lt;/p&gt;
+        &lt;p&gt;&lt;a class=&quot;bouton&quot; href=&quot;page1.html&quot;&gt;Voir l&#x27;historique&lt;/a&gt;&lt;/p&gt;
     &lt;/main&gt;
 &lt;/body&gt;
 
@@ -947,15 +947,15 @@ footer {
 &lt;body&gt;
     &lt;nav&gt;
         &lt;a href=&quot;index.html&quot;&gt;Accueil&lt;/a&gt;
-        &lt;a href=&quot;historique.html&quot;&gt;Historique&lt;/a&gt;
-        &lt;a href=&quot;porsche-911.html&quot;&gt;La 911&lt;/a&gt;
+        &lt;a href=&quot;page1.html&quot;&gt;Historique&lt;/a&gt;
+        &lt;a href=&quot;page2.html&quot;&gt;La 911&lt;/a&gt;
     &lt;/nav&gt;
 
     &lt;main&gt;
         &lt;h1&gt;Porsche&lt;/h1&gt;
         &lt;p&gt;Une marque &lt;strong&gt;allemande&lt;/strong&gt; de voitures de sport.&lt;/p&gt;
         &lt;img src=&quot;images/porsche-356.jpg&quot; alt=&quot;Porsche 356 beige vue de face&quot;&gt;
-        &lt;p&gt;&lt;a class=&quot;bouton&quot; href=&quot;historique.html&quot;&gt;Voir l&#x27;historique&lt;/a&gt;&lt;/p&gt;
+        &lt;p&gt;&lt;a class=&quot;bouton&quot; href=&quot;page1.html&quot;&gt;Voir l&#x27;historique&lt;/a&gt;&lt;/p&gt;
     &lt;/main&gt;
 &lt;/body&gt;
 
