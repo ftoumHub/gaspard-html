@@ -1,0 +1,68 @@
+body {
+    margin: 0;
+    font-family: Arial;
+    color: white;
+    background-color: black;
+}
+
+h1 {
+    color: gold;
+}
+
+a {
+    color: white;
+}
+
+main {
+    max-width: 800px;
+    margin: auto;
+    padding: 20px;
+}
+
+img {
+    width: 100%;
+    border-radius: 8px;
+}
+
+nav {
+    padding: 20px;
+    text-align: center;
+    background-color: darkred;
+}
+
+nav a {
+    margin: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 10px;
+    border: 1px solid gray;
+}
+
+th {
+    background-color: darkred;
+}
+
+.photos {
+    display: flex;
+    gap: 20px;
+}
+
+footer {
+    text-align: center;
+}
+
+.bouton {
+    padding: 12px 20px;
+    border-radius: 8px;
+    background-color: darkred;
+}
+
+.bouton:hover {
+    background-color: red;
+}

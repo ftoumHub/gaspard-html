@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon site Porsche, pas à pas</title>
+<style>
+* { box-sizing: border-box; }
+body { max-width: 900px; margin: auto; padding: 20px; font: 17px/1.5 'Trebuchet MS', Arial, sans-serif; color: #1A1A1A; background: white; }
+h1, h2 { line-height: 1.2; }
+h2 { margin-top: 0; padding: 10px 14px; color: white; background: #B00020; }
+section { margin-top: 50px; }
+table { width: 100%; margin: 14px 0; border-collapse: collapse; }
+th, td { padding: 7px 10px; border: 1px solid #BBB; text-align: left; vertical-align: top; }
+th { background: #EEE; }
+code { font: 0.9em Consolas, monospace; background: #F0F0F0; padding: 1px 4px; overflow-wrap: anywhere; }
+pre { margin: 6px 0 12px; padding: 12px; overflow-x: auto; background: #F0F0F0; line-height: 1.35; }
+pre code { padding: 0; overflow-wrap: normal; }
+kbd { padding: 1px 6px; border: 1px solid #888; border-radius: 4px; }
+.exemple { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 14px 0; }
+.exemple > div { min-width: 0; }
+.nom { margin: 0; font-size: 14px; font-weight: bold; }
+iframe { width: 100%; margin-top: 6px; border: 1px solid #888; }
+.retenir, .jeu { padding: 12px 14px; }
+.retenir { background: #FFF3B0; }
+.jeu { border: 2px dashed #B00020; }
+.jeu p { margin-top: 0; }
+summary { cursor: pointer; }
+a:focus-visible, summary:focus-visible { outline: 3px solid #B00020; outline-offset: 2px; }
+@media (max-width: 650px) { .exemple { grid-template-columns: 1fr; } body { padding: 12px; } }
+@media print { body { font-size: 11pt; padding: 0; } section { break-before: page; margin: 0; } h2, th, .retenir, pre, code { print-color-adjust: exact; -webkit-print-color-adjust: exact; } h3 { break-after: avoid; } tr, pre, .retenir, .jeu, .exemple { break-inside: avoid; } }
+details { margin: 14px 0; }
+.lire { font-size: 15px; }
+</style>
+</head>
+<body>
+<h1>Mon site Porsche, pas à pas</h1>
+<p>Tu vas construire un petit site de 3 pages, <strong>brique par brique</strong>. À chaque étape, tu ajoutes un petit morceau et tu regardes le résultat. Compte environ 1 heure, 2 heures si tu prends ton temps.</p>
+<p><strong>Avant de commencer</strong>, lis les <a href="../porsche-v0/documents/fiches.html">fiches</a> 1 à 8. Pas besoin des fiches 9 et 10.</p>
+<p class="retenir"><strong>Les 3 règles :</strong><br>1. Tape le code toi-même : c'est comme ça qu'on retient.<br>2. Après chaque morceau : <kbd>Ctrl</kbd> + <kbd>S</kbd>, puis <kbd>F5</kbd> dans le navigateur.<br>3. Bloqué depuis 5 minutes ? Ouvre le fichier complet de l'étape et compare.</p>
+<h2 id="sommaire">Les étapes</h2>
+<ol><li><a href="#etape-1">Préparer</a> (5 min)</li><li><a href="#etape-2">La première page</a> (5 min)</li><li><a href="#etape-3">Une image</a> (5 min)</li><li><a href="#etape-4">Les couleurs</a> (10 min)</li><li><a href="#etape-5">Le menu</a> (5 min)</li><li><a href="#etape-6">La page Historique</a> (10 min)</li><li><a href="#etape-7">La page 911</a> (15 min)</li><li><a href="#etape-8">Le bouton</a> (5 min)</li><li><a href="#fini">Fini ! Sais-tu l'expliquer ?</a></li></ol>
+<p><a href="#aide">Ça ne marche pas ?</a></p>
+<section id="etape-1">
+<h2>Étape 1 : Préparer (5 min)</h2>
+<ol><li>Ouvre le dossier <code>gaspard-lab/mon-site</code> dans ton éditeur de code. Les photos sont déjà dans <code>images</code>.</li>
+<li>Crée un fichier <code>index.html</code> dans <code>mon-site</code>, à côté du dossier <code>images</code>.</li>
+<li>Garde ce guide ouvert dans le navigateur.</li></ol>
+<p>À la fin, ton dossier ressemblera à ça :</p><pre><code>mon-site/
+    images/
+    index.html
+    historique.html
+    porsche-911.html
+    style.css</code></pre>
+<p><a href="#sommaire">Retour aux étapes</a></p>
+</section>
+<section id="etape-2">
+<h2>Étape 2 : La première page (5 min)</h2>
+<p class="lire">Pour réviser : <a href="../porsche-v0/documents/fiches.html#fiche-2">fiche 2 : le squelette</a> et <a href="../porsche-v0/documents/fiches.html#fiche-3">fiche 3 : les balises</a></p>
+<p>Recopie ce code dans <code>index.html</code>. Tu peux copier-coller le squelette, mais tape toi-même les lignes <code>&lt;h1&gt;</code> et <code>&lt;p&gt;</code>.</p><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;fr&quot;&gt;
+
+&lt;head&gt;
+    &lt;meta charset=&quot;utf-8&quot;&gt;
+    &lt;title&gt;Porsche&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+    &lt;h1&gt;Porsche&lt;/h1&gt;
+    &lt;p&gt;Une marque &lt;strong&gt;allemande&lt;/strong&gt; de voitures de sport.&lt;/p&gt;
+&lt;/body&gt;
+
+&lt;/html&gt;</code></pre><p>Enregistre avec <kbd>Ctrl</kbd> + <kbd>S</kbd>, puis double-clique sur <code>index.html</code> pour l'ouvrir dans le navigateur.</p><p class="nom">Tu dois voir ça</p><iframe title="Résultat attendu" style="height:150px" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;fr&quot;&gt;
+
+&lt;head&gt;&lt;base href=&quot;correction/&quot; target=&quot;_blank&quot;&gt;
+    &lt;meta charset=&quot;utf-8&quot;&gt;
+    &lt;title&gt;Porsche&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+    &lt;h1&gt;Porsche&lt;/h1&gt;
+    &lt;p&gt;Une marque &lt;strong&gt;allemande&lt;/strong&gt; de voitures de sport.&lt;/p&gt;
+&lt;/body&gt;
+
+&lt;/html&gt;
+"></iframe><p class="retenir"><strong>Change et regarde :</strong> change le texte entre <code>&lt;title&gt;</code> et <code>&lt;/title&gt;</code>, enregistre, puis appuie sur <kbd>F5</kbd>. Regarde l'onglet du navigateur.</p><div class="jeu"><p><strong>Question :</strong> à quoi sert <code>&lt;strong&gt;</code> ?</p><details><summary>Voir la réponse</summary><p>À dire qu'un texte est important. Le navigateur l'affiche en gras.</p></details></div>
+<p><a href="#sommaire">Retour aux étapes</a></p>
+</section>
+<section id="etape-3">
+<h2>Étape 3 : Une image (5 min)</h2>
+<p class="lire">Pour réviser : <a href="../porsche-v0/documents/fiches.html#fiche-4">fiche 4 : les images et les chemins</a></p>
+<p>Ajoute cette ligne sous le <code>&lt;/p&gt;</code> :</p><pre><code>&lt;img src=&quot;images/porsche-356.jpg&quot; alt=&quot;Porsche 356 beige vue de face&quot;&gt;</code></pre><p class="nom">Tu dois voir ça</p><iframe title="Résultat attendu" style="height:420px" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;fr&quot;&gt;
+
+&lt;head&gt;&lt;base href=&quot;correction/&quot; target=&quot;_blank&quot;&gt;
+    &lt;meta charset=&quot;utf-8&quot;&gt;
+    &lt;title&gt;Porsche&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+    &lt;h1&gt;Porsche&lt;/h1&gt;
+    &lt;p&gt;Une marque &lt;strong&gt;allemande&lt;/strong&gt; de voitures de sport.&lt;/p&gt;
+    &lt;img src=&quot;images/porsche-356.jpg&quot; alt=&quot;Porsche 356 beige vue de face&quot;&gt;
+&lt;/body&gt;
+
+&lt;/html&gt;
+"></iframe><p>L'image est trop grande et dépasse ? C'est normal, on règle ça à l'étape 4.</p><p class="retenir"><strong>Change et regarde :</strong> écris <code>imagess</code> au lieu de <code>images</code>, et recharge. L'image disparaît et le texte de <code>alt</code> la remplace. Remets ensuite le bon chemin.</p><div class="jeu"><p><strong>Question :</strong> pourquoi écrit-on <code>images/</code> devant le nom de la photo ?</p><details><summary>Voir la réponse</summary><p>Parce que la photo est rangée dans le dossier images. On part toujours du fichier où l'on écrit.</p></details></div><details><summary>Perdu ? Compare avec le fichier complet</summary><p class="nom">index.html</p><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;fr&quot;&gt;
+
+&lt;head&gt;
+    &lt;meta charset=&quot;utf-8&quot;&gt;
+    &lt;title&gt;Porsche&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+    &lt;h1&gt;Porsche&lt;/h1&gt;
+    &lt;p&gt;Une marque &lt;strong&gt;allemande&lt;/strong&gt; de voitures de sport.&lt;/p&gt;
+    &lt;img src=&quot;images/porsche-356.jpg&quot; alt=&quot;Porsche 356 beige vue de face&quot;&gt;
+&lt;/body&gt;
+
+&lt;/html&gt;</code></pre></details>
+<p><a href="#sommaire">Retour aux étapes</a></p>
+</section>
+<section id="etape-4">
+<h2>Étape 4 : Les couleurs (10 min)</h2>
+<p class="lire">Pour réviser : <a href="../porsche-v0/documents/fiches.html#fiche-6">fiche 6 : le CSS</a> et <a href="../porsche-v0/documents/fiches.html#fiche-7">fiche 7 : les boîtes</a></p>
+<ol><li>Crée un fichier <code>style.css</code> à côté de <code>index.html</code>.</li><li>Dans <code>index.html</code>, relie-le à la page : ajoute cette ligne juste avant <code>&lt;/head&gt;</code>.</li></ol><pre><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;</code></pre><p>3. Entoure le contenu de la page avec <code>&lt;main&gt;</code> : une ligne <code>&lt;main&gt;</code> avant le <code>&lt;h1&gt;</code>, une ligne <code>&lt;/main&gt;</code> après l'image.</p><pre><code>&lt;main&gt;
+    &lt;h1&gt;Porsche&lt;/h1&gt;
+    &lt;p&gt;Une marque &lt;strong&gt;allemande&lt;/strong&gt; de voitures de sport.&lt;/p&gt;
+    &lt;img src=&quot;images/porsche-356.jpg&quot; alt=&quot;Porsche 356 beige vue de face&quot;&gt;
+&lt;/main&gt;</code></pre><p>4. Écris ce premier bloc dans <code>style.css</code>, puis regarde le résultat :</p><pre><code>body {
+    margin: 0;
+    font-family: Arial;
+    color: white;
+    background-color: black;
+}
+
+h1 {
+    color: gold;
+}
+
+a {
+    color: white;
+}</code></pre><p>5. Ajoute ce deuxième bloc en dessous, et regarde ce qui change :</p><pre><code>main {
+    max-width: 800px;
+    margin: auto;
+    padding: 20px;
+}
+
+img {
+    width: 100%;
+    border-radius: 8px;
+}</code></pre><p class="nom">Tu dois voir ça</p><iframe title="Résultat attendu" style="height:740px" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;fr&quot;&gt;
+
+&lt;head&gt;&lt;base href=&quot;correction/&quot; target=&quot;_blank&quot;&gt;
+    &lt;meta charset=&quot;utf-8&quot;&gt;
+    &lt;title&gt;Porsche&lt;/title&gt;
+    &lt;style&gt;body {
+    margin: 0;
+    font-family: Arial;
+    color: white;
+    background-color: black;
+}
+
+h1 {
+    color: gold;
+}
+
+a {
+    color: white;
+}
+
+main {
+    max-width: 800px;
+    margin: auto;
+    padding: 20px;
+}
+
+img {
+    width: 100%;
+    border-radius: 8px;
+}
+&lt;/style&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+    &lt;main&gt;
+        &lt;h1&gt;Porsche&lt;/h1&gt;
+        &lt;p&gt;Une marque &lt;strong&gt;allemande&lt;/strong&gt; de voitures de sport.&lt;/p&gt;
+        &lt;img src=&quot;images/porsche-356.jpg&quot; alt=&quot;Porsche 356 beige vue de face&quot;&gt;
+    &lt;/main&gt;
+&lt;/body&gt;
+
+&lt;/html&gt;
+"></iframe><p class="retenir"><strong>Change et regarde :</strong> remplace <code>gold</code> par <code>red</code>, puis par <code>lightblue</code>. Garde ta couleur préférée.</p><div class="jeu"><p><strong>Question :</strong> quelle est la différence entre <code>padding</code> et <code>margin</code> ?</p><details><summary>Voir la réponse</summary><p>padding = l'espace dedans, margin = l'espace dehors. Ici, margin: auto centre aussi la boîte dans la page.</p></details></div><details><summary>Perdu ? Compare avec le fichier complet</summary><p class="nom">index.html</p><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;fr&quot;&gt;
+
+&lt;head&gt;
+    &lt;meta charset=&quot;utf-8&quot;&gt;
+    &lt;title&gt;Porsche&lt;/title&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+    &lt;main&gt;
+        &lt;h1&gt;Porsche&lt;/h1&gt;
+        &lt;p&gt;Une marque &lt;strong&gt;allemande&lt;/strong&gt; de voitures de sport.&lt;/p&gt;
+        &lt;img src=&quot;images/porsche-356.jpg&quot; alt=&quot;Porsche 356 beige vue de face&quot;&gt;
+    &lt;/main&gt;
+&lt;/body&gt;
+
+&lt;/html&gt;</code></pre><p class="nom">style.css</p><pre><code>body {
+    margin: 0;
+    font-family: Arial;
+    color: white;
+    background-color: black;
+}
+
+h1 {
+    color: gold;
+}
+
+a {
+    color: white;
+}
+
+main {
+    max-width: 800px;
+    margin: auto;
+    padding: 20px;
+}
+
+img {
+    width: 100%;
+    border-radius: 8px;
+}</code></pre></details>
+<p><a href="#sommaire">Retour aux étapes</a></p>
+</section>
+<section id="etape-5">
+<h2>Étape 5 : Le menu (5 min)</h2>
+<p class="lire">Pour réviser : <a href="../porsche-v0/documents/fiches.html#fiche-4">fiche 4 : les liens</a> et <a href="../porsche-v0/documents/fiches.html#fiche-8">fiche 8 : organiser la page</a></p>
+<p>Dans <code>index.html</code>, ajoute le menu juste après <code>&lt;body&gt;</code> :</p><pre><code>&lt;nav&gt;
+    &lt;a href=&quot;index.html&quot;&gt;Accueil&lt;/a&gt;
+    &lt;a href=&quot;historique.html&quot;&gt;Historique&lt;/a&gt;
+    &lt;a href=&quot;porsche-911.html&quot;&gt;La 911&lt;/a&gt;
+&lt;/nav&gt;</code></pre><p>Ajoute aussi un lien sous l'image, avant <code>&lt;/main&gt;</code> :</p><pre><code>&lt;p&gt;&lt;a href=&quot;historique.html&quot;&gt;Voir l&#x27;historique&lt;/a&gt;&lt;/p&gt;</code></pre><p>Puis ajoute à la fin de <code>style.css</code> :</p><pre><code>nav {
+    padding: 20px;
+    text-align: center;
+    background-color: darkred;
+}
+
+nav a {
+    margin: 10px;
+}</code></pre><p class="nom">Tu dois voir ça</p><iframe title="Résultat attendu" style="height:850px" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;fr&quot;&gt;
+
+&lt;head&gt;&lt;base href=&quot;correction/&quot; target=&quot;_blank&quot;&gt;
+    &lt;meta charset=&quot;utf-8&quot;&gt;
+    &lt;title&gt;Porsche&lt;/title&gt;
+    &lt;style&gt;body {
+    margin: 0;
+    font-family: Arial;
+    color: white;
+    background-color: black;
+}
+
+h1 {
+    color: gold;
+}
+
+a {
+    color: white;
+}
+
+main {
+    max-width: 800px;
+    margin: auto;
+    padding: 20px;
+}
+
+img {
+    width: 100%;
+    border-radius: 8px;
+}
+
+nav {
+    padding: 20px;
+    text-align: center;
+    background-color: darkred;
+}
+
+nav a {
+    margin: 10px;
+}
+&lt;/style&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+    &lt;nav&gt;
+        &lt;a href=&quot;index.html&quot;&gt;Accueil&lt;/a&gt;
+        &lt;a href=&quot;historique.html&quot;&gt;Historique&lt;/a&gt;
+        &lt;a href=&quot;porsche-911.html&quot;&gt;La 911&lt;/a&gt;
+    &lt;/nav&gt;
+
+    &lt;main&gt;
+        &lt;h1&gt;Porsche&lt;/h1&gt;
+        &lt;p&gt;Une marque &lt;strong&gt;allemande&lt;/strong&gt; de voitures de sport.&lt;/p&gt;
+        &lt;img src=&quot;images/porsche-356.jpg&quot; alt=&quot;Porsche 356 beige vue de face&quot;&gt;
+        &lt;p&gt;&lt;a href=&quot;historique.html&quot;&gt;Voir l&#x27;historique&lt;/a&gt;&lt;/p&gt;
+    &lt;/main&gt;
+&lt;/body&gt;
+
+&lt;/html&gt;
+"></iframe><p>Les liens vers Historique et La 911 ne marchent pas encore : c'est normal, ces pages n'existent pas. On les crée maintenant.</p><div class="jeu"><p><strong>Question :</strong> que vise le sélecteur <code>nav a</code> ?</p><details><summary>Voir la réponse</summary><p>Seulement les liens qui sont dans le menu. Les autres liens ne changent pas.</p></details></div><details><summary>Perdu ? Compare avec le fichier complet</summary><p class="nom">index.html</p><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;fr&quot;&gt;
+
+&lt;head&gt;
+    &lt;meta charset=&quot;utf-8&quot;&gt;
+    &lt;title&gt;Porsche&lt;/title&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+    &lt;nav&gt;
+        &lt;a href=&quot;index.html&quot;&gt;Accueil&lt;/a&gt;
+        &lt;a href=&quot;historique.html&quot;&gt;Historique&lt;/a&gt;
+        &lt;a href=&quot;porsche-911.html&quot;&gt;La 911&lt;/a&gt;
+    &lt;/nav&gt;
+
+    &lt;main&gt;
+        &lt;h1&gt;Porsche&lt;/h1&gt;
+        &lt;p&gt;Une marque &lt;strong&gt;allemande&lt;/strong&gt; de voitures de sport.&lt;/p&gt;
+        &lt;img src=&quot;images/porsche-356.jpg&quot; alt=&quot;Porsche 356 beige vue de face&quot;&gt;
+        &lt;p&gt;&lt;a href=&quot;historique.html&quot;&gt;Voir l&#x27;historique&lt;/a&gt;&lt;/p&gt;
+    &lt;/main&gt;
+&lt;/body&gt;
+
+&lt;/html&gt;</code></pre><p class="nom">style.css</p><pre><code>body {
+    margin: 0;
+    font-family: Arial;
+    color: white;
+    background-color: black;
+}
+
+h1 {
+    color: gold;
+}
+
+a {
+    color: white;
+}
+
+main {
+    max-width: 800px;
+    margin: auto;
+    padding: 20px;
+}
+
+img {
+    width: 100%;
+    border-radius: 8px;
+}
+
+nav {
+    padding: 20px;
+    text-align: center;
+    background-color: darkred;
+}
+
+nav a {
+    margin: 10px;
+}</code></pre></details>
+<p><a href="#sommaire">Retour aux étapes</a></p>
+</section>
+<section id="etape-6">
+<h2>Étape 6 : La page Historique (10 min)</h2>
+<p class="lire">Pour réviser : <a href="../porsche-v0/documents/fiches.html#fiche-5">fiche 5 : les tableaux</a></p>
+<ol><li>Fais une copie de <code>index.html</code> et nomme-la <code>historique.html</code>. Le menu et le lien vers le CSS sont déjà dedans !</li><li>Dans la copie, change le titre de l'onglet : <code>&lt;title&gt;Historique&lt;/title&gt;</code>.</li><li>Efface tout ce qui est entre <code>&lt;main&gt;</code> et <code>&lt;/main&gt;</code>, et mets ceci à la place :</li></ol><pre><code>&lt;h1&gt;L&#x27;histoire de Porsche&lt;/h1&gt;
+&lt;p&gt;Ferdinand Porsche crée son entreprise en 1931.&lt;/p&gt;
+
+&lt;table&gt;
+    &lt;tr&gt;
+        &lt;th&gt;Modèle&lt;/th&gt;
+        &lt;th&gt;Année&lt;/th&gt;
+        &lt;th&gt;Type&lt;/th&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+        &lt;td&gt;356&lt;/td&gt;
+        &lt;td&gt;1948&lt;/td&gt;
+        &lt;td&gt;Sportive&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+        &lt;td&gt;911&lt;/td&gt;
+        &lt;td&gt;1964&lt;/td&gt;
+        &lt;td&gt;Sportive&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+        &lt;td&gt;Cayenne&lt;/td&gt;
+        &lt;td&gt;2002&lt;/td&gt;
+        &lt;td&gt;SUV&lt;/td&gt;
+    &lt;/tr&gt;
+&lt;/table&gt;</code></pre><p>Regarde le résultat, puis ajoute à la fin de <code>style.css</code> :</p><pre><code>table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 10px;
+    border: 1px solid gray;
+}
+
+th {
+    background-color: darkred;
+}</code></pre><p class="nom">Tu dois voir ça</p><iframe title="Résultat attendu" style="height:360px" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;fr&quot;&gt;
+
+&lt;head&gt;&lt;base href=&quot;correction/&quot; target=&quot;_blank&quot;&gt;
+    &lt;meta charset=&quot;utf-8&quot;&gt;
+    &lt;title&gt;Historique&lt;/title&gt;
+    &lt;style&gt;body {
+    margin: 0;
+    font-family: Arial;
+    color: white;
+    background-color: black;
+}
+
+h1 {
+    color: gold;
+}
+
+a {
+    color: white;
+}
+
+main {
+    max-width: 800px;
+    margin: auto;
+    padding: 20px;
+}
+
+img {
+    width: 100%;
+    border-radius: 8px;
+}
+
+nav {
+    padding: 20px;
+    text-align: center;
+    background-color: darkred;
+}
+
+nav a {
+    margin: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 10px;
+    border: 1px solid gray;
+}
+
+th {
+    background-color: darkred;
+}
+&lt;/style&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+    &lt;nav&gt;
+        &lt;a href=&quot;index.html&quot;&gt;Accueil&lt;/a&gt;
+        &lt;a href=&quot;historique.html&quot;&gt;Historique&lt;/a&gt;
+        &lt;a href=&quot;porsche-911.html&quot;&gt;La 911&lt;/a&gt;
+    &lt;/nav&gt;
+
+    &lt;main&gt;
+        &lt;h1&gt;L&#x27;histoire de Porsche&lt;/h1&gt;
+        &lt;p&gt;Ferdinand Porsche crée son entreprise en 1931.&lt;/p&gt;
+
+        &lt;table&gt;
+            &lt;tr&gt;
+                &lt;th&gt;Modèle&lt;/th&gt;
+                &lt;th&gt;Année&lt;/th&gt;
+                &lt;th&gt;Type&lt;/th&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;td&gt;356&lt;/td&gt;
+                &lt;td&gt;1948&lt;/td&gt;
+                &lt;td&gt;Sportive&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;td&gt;911&lt;/td&gt;
+                &lt;td&gt;1964&lt;/td&gt;
+                &lt;td&gt;Sportive&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;td&gt;Cayenne&lt;/td&gt;
+                &lt;td&gt;2002&lt;/td&gt;
+                &lt;td&gt;SUV&lt;/td&gt;
+            &lt;/tr&gt;
+        &lt;/table&gt;
+    &lt;/main&gt;
+&lt;/body&gt;
+
+&lt;/html&gt;
+"></iframe><p class="retenir"><strong>Change et regarde :</strong> enlève la ligne <code>border-collapse: collapse;</code>, recharge, puis remets-la. Qu'est-ce qui change entre les cases ?</p><div class="jeu"><p><strong>Question :</strong> comment ajouter la Taycan, électrique, sortie en 2019 ?</p><details><summary>Voir la réponse</summary><p>On copie une ligne entière, de <code>&lt;tr&gt;</code> à <code>&lt;/tr&gt;</code>, et on change les trois textes.</p></details></div><details><summary>Perdu ? Compare avec le fichier complet</summary><p class="nom">historique.html</p><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;fr&quot;&gt;
+
+&lt;head&gt;
+    &lt;meta charset=&quot;utf-8&quot;&gt;
+    &lt;title&gt;Historique&lt;/title&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+    &lt;nav&gt;
+        &lt;a href=&quot;index.html&quot;&gt;Accueil&lt;/a&gt;
+        &lt;a href=&quot;historique.html&quot;&gt;Historique&lt;/a&gt;
+        &lt;a href=&quot;porsche-911.html&quot;&gt;La 911&lt;/a&gt;
+    &lt;/nav&gt;
+
+    &lt;main&gt;
+        &lt;h1&gt;L&#x27;histoire de Porsche&lt;/h1&gt;
+        &lt;p&gt;Ferdinand Porsche crée son entreprise en 1931.&lt;/p&gt;
+
+        &lt;table&gt;
+            &lt;tr&gt;
+                &lt;th&gt;Modèle&lt;/th&gt;
+                &lt;th&gt;Année&lt;/th&gt;
+                &lt;th&gt;Type&lt;/th&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;td&gt;356&lt;/td&gt;
+                &lt;td&gt;1948&lt;/td&gt;
+                &lt;td&gt;Sportive&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;td&gt;911&lt;/td&gt;
+                &lt;td&gt;1964&lt;/td&gt;
+                &lt;td&gt;Sportive&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;td&gt;Cayenne&lt;/td&gt;
+                &lt;td&gt;2002&lt;/td&gt;
+                &lt;td&gt;SUV&lt;/td&gt;
+            &lt;/tr&gt;
+        &lt;/table&gt;
+    &lt;/main&gt;
+&lt;/body&gt;
+
+&lt;/html&gt;</code></pre><p class="nom">style.css</p><pre><code>body {
+    margin: 0;
+    font-family: Arial;
+    color: white;
+    background-color: black;
+}
+
+h1 {
+    color: gold;
+}
+
+a {
+    color: white;
+}
+
+main {
+    max-width: 800px;
+    margin: auto;
+    padding: 20px;
+}
+
+img {
+    width: 100%;
+    border-radius: 8px;
+}
+
+nav {
+    padding: 20px;
+    text-align: center;
+    background-color: darkred;
+}
+
+nav a {
+    margin: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 10px;
+    border: 1px solid gray;
+}
+
+th {
+    background-color: darkred;
+}</code></pre></details>
+<p><a href="#sommaire">Retour aux étapes</a></p>
+</section>
+<section id="etape-7">
+<h2>Étape 7 : La page 911 (15 min)</h2>
+<p class="lire">Pour réviser : <a href="../porsche-v0/documents/fiches.html#fiche-3">fiche 3 : les listes</a> et <a href="../porsche-v0/documents/fiches.html#fiche-8">fiche 8 : mettre côte à côte</a></p>
+<ol><li>Fais une nouvelle copie de <code>index.html</code> et nomme-la <code>porsche-911.html</code>.</li><li>Change le titre de l'onglet : <code>&lt;title&gt;La 911&lt;/title&gt;</code>.</li><li>Remplace le contenu de <code>&lt;main&gt;</code> par un titre, un texte et une liste :</li></ol><pre><code>&lt;h1&gt;La 911&lt;/h1&gt;
+&lt;p&gt;C&#x27;est la Porsche la plus connue.&lt;/p&gt;
+&lt;ul&gt;
+    &lt;li&gt;Son moteur est à l&#x27;arrière.&lt;/li&gt;
+    &lt;li&gt;On reconnaît sa forme depuis 60 ans.&lt;/li&gt;
+&lt;/ul&gt;</code></pre><p>4. Sous la liste, avant <code>&lt;/main&gt;</code>, ajoute les deux photos. Chaque photo est dans une boîte avec son texte, et une grande boîte contient les deux :</p><pre><code>&lt;div class=&quot;photos&quot;&gt;
+    &lt;div&gt;
+        &lt;img src=&quot;images/porsche-911-1965.jpg&quot; alt=&quot;Porsche 911 bleue de 1965&quot;&gt;
+        &lt;p&gt;La 911 de 1965&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div&gt;
+        &lt;img src=&quot;images/porsche-911-moderne.jpg&quot; alt=&quot;Porsche 911 blanche récente&quot;&gt;
+        &lt;p&gt;Une 911 récente&lt;/p&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre><p>5. Après <code>&lt;/main&gt;</code>, cite les auteurs des photos. C'est obligatoire quand on utilise la photo de quelqu'un avec cette licence :</p><pre><code>&lt;footer&gt;
+    &lt;p&gt;Photos : Michael Barera et Alexander Migl (CC BY-SA 4.0)&lt;/p&gt;
+&lt;/footer&gt;</code></pre><p>6. Recharge : les photos sont l'une sous l'autre. Ajoute alors à la fin de <code>style.css</code> :</p><pre><code>.photos {
+    display: flex;
+    gap: 20px;
+}
+
+footer {
+    text-align: center;
+}</code></pre><p class="nom">Tu dois voir ça</p><iframe title="Résultat attendu" style="height:660px" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;fr&quot;&gt;
+
+&lt;head&gt;&lt;base href=&quot;correction/&quot; target=&quot;_blank&quot;&gt;
+    &lt;meta charset=&quot;utf-8&quot;&gt;
+    &lt;title&gt;La 911&lt;/title&gt;
+    &lt;style&gt;body {
+    margin: 0;
+    font-family: Arial;
+    color: white;
+    background-color: black;
+}
+
+h1 {
+    color: gold;
+}
+
+a {
+    color: white;
+}
+
+main {
+    max-width: 800px;
+    margin: auto;
+    padding: 20px;
+}
+
+img {
+    width: 100%;
+    border-radius: 8px;
+}
+
+nav {
+    padding: 20px;
+    text-align: center;
+    background-color: darkred;
+}
+
+nav a {
+    margin: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 10px;
+    border: 1px solid gray;
+}
+
+th {
+    background-color: darkred;
+}
+
+.photos {
+    display: flex;
+    gap: 20px;
+}
+
+footer {
+    text-align: center;
+}
+&lt;/style&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+    &lt;nav&gt;
+        &lt;a href=&quot;index.html&quot;&gt;Accueil&lt;/a&gt;
+        &lt;a href=&quot;historique.html&quot;&gt;Historique&lt;/a&gt;
+        &lt;a href=&quot;porsche-911.html&quot;&gt;La 911&lt;/a&gt;
+    &lt;/nav&gt;
+
+    &lt;main&gt;
+        &lt;h1&gt;La 911&lt;/h1&gt;
+        &lt;p&gt;C&#x27;est la Porsche la plus connue.&lt;/p&gt;
+        &lt;ul&gt;
+            &lt;li&gt;Son moteur est à l&#x27;arrière.&lt;/li&gt;
+            &lt;li&gt;On reconnaît sa forme depuis 60 ans.&lt;/li&gt;
+        &lt;/ul&gt;
+
+        &lt;div class=&quot;photos&quot;&gt;
+            &lt;div&gt;
+                &lt;img src=&quot;images/porsche-911-1965.jpg&quot; alt=&quot;Porsche 911 bleue de 1965&quot;&gt;
+                &lt;p&gt;La 911 de 1965&lt;/p&gt;
+            &lt;/div&gt;
+            &lt;div&gt;
+                &lt;img src=&quot;images/porsche-911-moderne.jpg&quot; alt=&quot;Porsche 911 blanche récente&quot;&gt;
+                &lt;p&gt;Une 911 récente&lt;/p&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/main&gt;
+
+    &lt;footer&gt;
+        &lt;p&gt;Photos : Michael Barera et Alexander Migl (CC BY-SA 4.0)&lt;/p&gt;
+    &lt;/footer&gt;
+&lt;/body&gt;
+
+&lt;/html&gt;
+"></iframe><p class="retenir"><strong>Change et regarde :</strong> change <code>gap: 20px</code> en <code>gap: 100px</code>. À quoi sert <code>gap</code> ?</p><div class="jeu"><p><strong>Question :</strong> pourquoi met-on <code>display: flex</code> sur la grande boîte, et pas sur les photos ?</p><details><summary>Voir la réponse</summary><p>Parce que flex range les enfants de la boîte qui le reçoit. On le met donc sur le parent.</p></details></div><details><summary>Perdu ? Compare avec le fichier complet</summary><p class="nom">porsche-911.html</p><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;fr&quot;&gt;
+
+&lt;head&gt;
+    &lt;meta charset=&quot;utf-8&quot;&gt;
+    &lt;title&gt;La 911&lt;/title&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+    &lt;nav&gt;
+        &lt;a href=&quot;index.html&quot;&gt;Accueil&lt;/a&gt;
+        &lt;a href=&quot;historique.html&quot;&gt;Historique&lt;/a&gt;
+        &lt;a href=&quot;porsche-911.html&quot;&gt;La 911&lt;/a&gt;
+    &lt;/nav&gt;
+
+    &lt;main&gt;
+        &lt;h1&gt;La 911&lt;/h1&gt;
+        &lt;p&gt;C&#x27;est la Porsche la plus connue.&lt;/p&gt;
+        &lt;ul&gt;
+            &lt;li&gt;Son moteur est à l&#x27;arrière.&lt;/li&gt;
+            &lt;li&gt;On reconnaît sa forme depuis 60 ans.&lt;/li&gt;
+        &lt;/ul&gt;
+
+        &lt;div class=&quot;photos&quot;&gt;
+            &lt;div&gt;
+                &lt;img src=&quot;images/porsche-911-1965.jpg&quot; alt=&quot;Porsche 911 bleue de 1965&quot;&gt;
+                &lt;p&gt;La 911 de 1965&lt;/p&gt;
+            &lt;/div&gt;
+            &lt;div&gt;
+                &lt;img src=&quot;images/porsche-911-moderne.jpg&quot; alt=&quot;Porsche 911 blanche récente&quot;&gt;
+                &lt;p&gt;Une 911 récente&lt;/p&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/main&gt;
+
+    &lt;footer&gt;
+        &lt;p&gt;Photos : Michael Barera et Alexander Migl (CC BY-SA 4.0)&lt;/p&gt;
+    &lt;/footer&gt;
+&lt;/body&gt;
+
+&lt;/html&gt;</code></pre><p class="nom">style.css</p><pre><code>body {
+    margin: 0;
+    font-family: Arial;
+    color: white;
+    background-color: black;
+}
+
+h1 {
+    color: gold;
+}
+
+a {
+    color: white;
+}
+
+main {
+    max-width: 800px;
+    margin: auto;
+    padding: 20px;
+}
+
+img {
+    width: 100%;
+    border-radius: 8px;
+}
+
+nav {
+    padding: 20px;
+    text-align: center;
+    background-color: darkred;
+}
+
+nav a {
+    margin: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 10px;
+    border: 1px solid gray;
+}
+
+th {
+    background-color: darkred;
+}
+
+.photos {
+    display: flex;
+    gap: 20px;
+}
+
+footer {
+    text-align: center;
+}</code></pre></details>
+<p><a href="#sommaire">Retour aux étapes</a></p>
+</section>
+<section id="etape-8">
+<h2>Étape 8 : Le bouton (5 min)</h2>
+<p class="lire">Pour réviser : <a href="../porsche-v0/documents/fiches.html#fiche-6">fiche 6 : les classes</a></p>
+<p>Dans <code>index.html</code>, ajoute une classe au lien qui est sous l'image :</p><pre><code>&lt;p&gt;&lt;a class=&quot;bouton&quot; href=&quot;historique.html&quot;&gt;Voir l&#x27;historique&lt;/a&gt;&lt;/p&gt;</code></pre><p>Et à la fin de <code>style.css</code> :</p><pre><code>.bouton {
+    padding: 12px 20px;
+    border-radius: 8px;
+    background-color: darkred;
+}
+
+.bouton:hover {
+    background-color: red;
+}</code></pre><p class="nom">Tu dois voir ça</p><iframe title="Résultat attendu" style="height:850px" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;fr&quot;&gt;
+
+&lt;head&gt;&lt;base href=&quot;correction/&quot; target=&quot;_blank&quot;&gt;
+    &lt;meta charset=&quot;utf-8&quot;&gt;
+    &lt;title&gt;Porsche&lt;/title&gt;
+    &lt;style&gt;body {
+    margin: 0;
+    font-family: Arial;
+    color: white;
+    background-color: black;
+}
+
+h1 {
+    color: gold;
+}
+
+a {
+    color: white;
+}
+
+main {
+    max-width: 800px;
+    margin: auto;
+    padding: 20px;
+}
+
+img {
+    width: 100%;
+    border-radius: 8px;
+}
+
+nav {
+    padding: 20px;
+    text-align: center;
+    background-color: darkred;
+}
+
+nav a {
+    margin: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 10px;
+    border: 1px solid gray;
+}
+
+th {
+    background-color: darkred;
+}
+
+.photos {
+    display: flex;
+    gap: 20px;
+}
+
+footer {
+    text-align: center;
+}
+
+.bouton {
+    padding: 12px 20px;
+    border-radius: 8px;
+    background-color: darkred;
+}
+
+.bouton:hover {
+    background-color: red;
+}
+&lt;/style&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+    &lt;nav&gt;
+        &lt;a href=&quot;index.html&quot;&gt;Accueil&lt;/a&gt;
+        &lt;a href=&quot;historique.html&quot;&gt;Historique&lt;/a&gt;
+        &lt;a href=&quot;porsche-911.html&quot;&gt;La 911&lt;/a&gt;
+    &lt;/nav&gt;
+
+    &lt;main&gt;
+        &lt;h1&gt;Porsche&lt;/h1&gt;
+        &lt;p&gt;Une marque &lt;strong&gt;allemande&lt;/strong&gt; de voitures de sport.&lt;/p&gt;
+        &lt;img src=&quot;images/porsche-356.jpg&quot; alt=&quot;Porsche 356 beige vue de face&quot;&gt;
+        &lt;p&gt;&lt;a class=&quot;bouton&quot; href=&quot;historique.html&quot;&gt;Voir l&#x27;historique&lt;/a&gt;&lt;/p&gt;
+    &lt;/main&gt;
+&lt;/body&gt;
+
+&lt;/html&gt;
+"></iframe><p>Passe la souris sur le bouton : <code>:hover</code> veut dire « quand la souris est dessus ».</p><div class="jeu"><p><strong>Question :</strong> pourquoi y a-t-il un point devant <code>bouton</code> dans le CSS, mais pas dans le HTML ?</p><details><summary>Voir la réponse</summary><p>Dans le CSS, le point veut dire « cherche une classe ». Dans le HTML, le mot class le dit déjà.</p></details></div><details><summary>Perdu ? Compare avec le fichier complet</summary><p class="nom">index.html</p><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;fr&quot;&gt;
+
+&lt;head&gt;
+    &lt;meta charset=&quot;utf-8&quot;&gt;
+    &lt;title&gt;Porsche&lt;/title&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+    &lt;nav&gt;
+        &lt;a href=&quot;index.html&quot;&gt;Accueil&lt;/a&gt;
+        &lt;a href=&quot;historique.html&quot;&gt;Historique&lt;/a&gt;
+        &lt;a href=&quot;porsche-911.html&quot;&gt;La 911&lt;/a&gt;
+    &lt;/nav&gt;
+
+    &lt;main&gt;
+        &lt;h1&gt;Porsche&lt;/h1&gt;
+        &lt;p&gt;Une marque &lt;strong&gt;allemande&lt;/strong&gt; de voitures de sport.&lt;/p&gt;
+        &lt;img src=&quot;images/porsche-356.jpg&quot; alt=&quot;Porsche 356 beige vue de face&quot;&gt;
+        &lt;p&gt;&lt;a class=&quot;bouton&quot; href=&quot;historique.html&quot;&gt;Voir l&#x27;historique&lt;/a&gt;&lt;/p&gt;
+    &lt;/main&gt;
+&lt;/body&gt;
+
+&lt;/html&gt;</code></pre><p class="nom">style.css</p><pre><code>body {
+    margin: 0;
+    font-family: Arial;
+    color: white;
+    background-color: black;
+}
+
+h1 {
+    color: gold;
+}
+
+a {
+    color: white;
+}
+
+main {
+    max-width: 800px;
+    margin: auto;
+    padding: 20px;
+}
+
+img {
+    width: 100%;
+    border-radius: 8px;
+}
+
+nav {
+    padding: 20px;
+    text-align: center;
+    background-color: darkred;
+}
+
+nav a {
+    margin: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 10px;
+    border: 1px solid gray;
+}
+
+th {
+    background-color: darkred;
+}
+
+.photos {
+    display: flex;
+    gap: 20px;
+}
+
+footer {
+    text-align: center;
+}
+
+.bouton {
+    padding: 12px 20px;
+    border-radius: 8px;
+    background-color: darkred;
+}
+
+.bouton:hover {
+    background-color: red;
+}</code></pre></details>
+<p><a href="#sommaire">Retour aux étapes</a></p>
+</section>
+<section id="fini">
+<h2>Fini ! Sais-tu l'expliquer ?</h2>
+<p>Clique sur tous les liens pour vérifier ton site. Ensuite, explique ces points à quelqu'un, avec ton code sous les yeux :</p>
+<ul><li>la différence entre le HTML et le CSS ;</li><li>ce qu'il y a dans <code>&lt;head&gt;</code> et dans <code>&lt;body&gt;</code> ;</li><li>comment une page trouve une image ;</li><li>comment un tableau est construit ;</li><li>la différence entre <code>nav a</code> et <code>.bouton</code> ;</li><li>ce que fait <code>display: flex</code>.</li></ul>
+<p>Si un point est flou, relis la fiche, puis réessaie. Tu peux aussi voir <a href="correction/index.html">le site terminé</a>.</p>
+<div class="jeu"><p><strong>Bonus, si tu as envie :</strong></p><ul><li>change les couleurs et les textes pour que ce soit vraiment ton site ;</li><li>ajoute une ligne au tableau ;</li><li>ajoute un lien vers la ligne de la 911 dans le tableau (fiches 4 et 10).</li></ul></div>
+</section>
+<section id="aide">
+<h2>Ça ne marche pas ?</h2>
+<table><tr><th scope="col">Problème</th><th scope="col">À vérifier</th></tr>
+<tr><td>Rien ne change</td><td>Fichier enregistré ? Page rechargée ?</td></tr>
+<tr><td>Le navigateur affiche mon code</td><td>Le fichier s'appelle peut-être <code>index.html.txt</code> : renomme-le en <code>index.html</code></td></tr>
+<tr><td>Aucune couleur</td><td>La ligne <code>&lt;link&gt;</code> est dans <code>&lt;head&gt;</code> ? Le fichier s'appelle bien <code>style.css</code> ?</td></tr>
+<tr><td>Un style est ignoré</td><td>Il manque un <code>;</code> ou une accolade <code>}</code> juste au-dessus</td></tr>
+<tr><td>Pas d'image</td><td>Le chemin et le nom exact du fichier</td></tr>
+<tr><td>Un lien ne marche pas</td><td>Le nom dans <code>href</code> est exactement celui du fichier ?</td></tr></table>
+<p class="lire">Photos : 356 par Charles, <a href="https://commons.wikimedia.org/wiki/File:Porsche_356_1300_Coup%C3%A9_(1953)_(55673526236).jpg">Wikimedia Commons</a> (CC0) ; 911 par <a href="https://commons.wikimedia.org/wiki/File:Stuttgart_Jul_2012_20_(Porsche_Museum_-_1965_Porsche_911_2.0_Coupe).jpg">Michael Barera</a> et <a href="https://commons.wikimedia.org/wiki/File:Porsche_992_Carrera_S_coupe_IMG_5832.jpg">Alexander Migl</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a>).</p>
+<p><a href="#sommaire">Retour aux étapes</a></p>
+</section>
+</body>
+</html>
