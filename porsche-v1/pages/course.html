@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr" data-racine="../">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>La course des 911</title>
+    <meta name="description" content="Faites courir deux générations de Porsche 911 sur 400 mètres, en 3D.">
+    <link rel="icon" href="../images/icone.svg">
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/commun.js"></script>
+</head>
+
+<body class="course">
+
+    <!-- Lien pour le clavier : il apparaît quand on appuie sur Tab -->
+    <a class="evitement" href="#contenu">Aller au contenu</a>
+
+    <!-- L'en-tête : le menu, identique sur toutes les pages -->
+    <header>
+        <nav aria-label="Menu principal">
+            <button class="menu" type="button" aria-expanded="false" aria-controls="liste-menu">Menu</button>
+            <ul id="liste-menu">
+                <li><a href="../index.html">Accueil</a></li>
+                <li><a href="historique.html">Histoire</a></li>
+                <li><a href="porsche-911.html">La 911</a></li>
+                <li><a href="visite.html">Visite 3D</a></li>
+                <li><a href="moteur.html">Moteur</a></li>
+                <li><a href="course.html" aria-current="page">Course</a></li>
+                <li><a href="quiz.html">Quiz</a></li>
+                <li><a href="sources.html">Sources</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="contenu" tabindex="-1">
+        <canvas aria-hidden="true"></canvas>
+        <div class="pilotes">
+            <h1>400 mètres départ arrêté</h1>
+            <div><label for="moi">Votre 911</label><select id="moi"></select></div>
+            <div><label for="rival">Adversaire</label><select id="rival"></select></div>
+        </div>
+        <div class="feux" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="tableau">
+            <div class="vitesse"><span id="vitesse">0</span><small>km/h</small></div>
+            <div class="piste">
+                <p id="message" role="status">Chargement des voitures…</p>
+                <div><i id="barre-moi"></i></div>
+                <div><i id="barre-rival"></i></div>
+            </div>
+            <button class="bouton" type="button" id="action" disabled>Préparer le départ</button>
+        </div>
+    </main>
+
+    <script src="../js/donnees.js"></script>
+    <script src="../js/lib/three.bundle.js"></script>
+    <script src="../js/scene3d.js"></script>
+    <script src="../js/course.js"></script>
+</body>
+
+</html>

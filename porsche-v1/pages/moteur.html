@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr" data-racine="../">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Le moteur à plat</title>
+    <meta name="description" content="Un six-cylindres à plat animé : accélérez, écoutez et comprenez les quatre temps.">
+    <link rel="icon" href="../images/icone.svg">
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/commun.js"></script>
+</head>
+
+<body class="moteur">
+
+    <!-- Lien pour le clavier : il apparaît quand on appuie sur Tab -->
+    <a class="evitement" href="#contenu">Aller au contenu</a>
+
+    <!-- L'en-tête : le menu, identique sur toutes les pages -->
+    <header>
+        <nav aria-label="Menu principal">
+            <button class="menu" type="button" aria-expanded="false" aria-controls="liste-menu">Menu</button>
+            <ul id="liste-menu">
+                <li><a href="../index.html">Accueil</a></li>
+                <li><a href="historique.html">Histoire</a></li>
+                <li><a href="porsche-911.html">La 911</a></li>
+                <li><a href="visite.html">Visite 3D</a></li>
+                <li><a href="moteur.html" aria-current="page">Moteur</a></li>
+                <li><a href="course.html">Course</a></li>
+                <li><a href="quiz.html">Quiz</a></li>
+                <li><a href="sources.html">Sources</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="contenu" tabindex="-1">
+        <section class="pupitre">
+            <h1>Le six-cylindres à plat</h1>
+            <p class="regime"><span id="regime">900</span> <small>tours par minute</small></p>
+            <label class="lecteur" for="gaz">Régime du moteur</label>
+            <input type="range" id="gaz" min="900" max="7200" step="50" value="900">
+            <div class="actions">
+                <button class="bouton" type="button" id="accelerer" title="Rester appuyé">Accélérer</button>
+                <button class="bouton discret" type="button" id="son" aria-pressed="false">Son</button>
+                <button class="bouton discret" type="button" id="pause">Pause</button>
+            </div>
+            <p style="margin-top: 20px">Les pistons sont couchés, trois à gauche et trois à droite. Deux pistons face à face bougent en miroir, comme les poings d'un boxeur : leurs secousses s'annulent. Le moteur est plat, donc le poids est bas.</p>
+            <p style="margin-bottom: 0"><b>Ordre d'allumage</b></p>
+            <ol class="allumage"></ol>
+        </section>
+
+        <section class="atelier" aria-label="Le moteur vu de dessus, ralenti 60 fois">
+            <svg viewBox="0 0 1000 600" role="img" aria-label="Schéma animé : six pistons à l'horizontale autour d'un vilebrequin central"></svg>
+            <ol class="temps">
+                <li style="--c: #4FB3FF"><b>1. Admission</b> <span>L'air et l'essence entrent.</span></li>
+                <li style="--c: #F7C948"><b>2. Compression</b> <span>Le piston les écrase.</span></li>
+                <li style="--c: #FF5A36"><b>3. Explosion</b> <span>L'étincelle : le piston est repoussé.</span></li>
+                <li style="--c: #A8A8A8"><b>4. Échappement</b> <span>Les gaz brûlés sortent.</span></li>
+            </ol>
+        </section>
+    </main>
+
+    <script src="../js/moteur.js"></script>
+</body>
+
+</html>

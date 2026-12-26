@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr" data-racine="../">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Visite 3D de la 911</title>
+    <meta name="description" content="Tournez autour d&#39;une Porsche 911 Turbo de 1975 en 3D et découvrez ses secrets.">
+    <link rel="icon" href="../images/icone.svg">
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/commun.js"></script>
+</head>
+
+<body class="visite">
+
+    <!-- Lien pour le clavier : il apparaît quand on appuie sur Tab -->
+    <a class="evitement" href="#contenu">Aller au contenu</a>
+
+    <!-- L'en-tête : le menu, identique sur toutes les pages -->
+    <header>
+        <nav aria-label="Menu principal">
+            <button class="menu" type="button" aria-expanded="false" aria-controls="liste-menu">Menu</button>
+            <ul id="liste-menu">
+                <li><a href="../index.html">Accueil</a></li>
+                <li><a href="historique.html">Histoire</a></li>
+                <li><a href="porsche-911.html">La 911</a></li>
+                <li><a href="visite.html" aria-current="page">Visite 3D</a></li>
+                <li><a href="moteur.html">Moteur</a></li>
+                <li><a href="course.html">Course</a></li>
+                <li><a href="quiz.html">Quiz</a></li>
+                <li><a href="sources.html">Sources</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="contenu" tabindex="-1">
+        <h1 class="lecteur">Visite de la 911 en 3D</h1>
+        <canvas tabindex="0" role="img" aria-label="Porsche 911 Turbo de 1975 en 3D. Flèches pour tourner autour."></canvas>
+        <p class="attente" role="status">Chargement de la voiture 3D…</p>
+
+        <section class="cartel">
+            <div aria-live="polite">
+                <h2 id="titre"></h2>
+                <p id="texte"></p>
+            </div>
+            <div class="actions">
+                <button class="bouton discret" type="button" id="avant">Précédent</button>
+                <button class="bouton" type="button" id="apres">Suivant</button>
+            </div>
+        </section>
+        <div class="reglages">
+                <fieldset class="nuancier">
+                    <legend>Teinte : <output>Rouge Indien</output></legend>
+                    <div></div>
+                </fieldset>
+        </div>
+    </main>
+
+    <script src="../js/lib/three.bundle.js"></script>
+    <script src="../js/scene3d.js"></script>
+    <script src="../js/visite.js"></script>
+</body>
+
+</html>

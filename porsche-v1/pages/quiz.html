@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr" data-racine="../">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Quiz Porsche</title>
+    <meta name="description" content="Dix questions sur Porsche, sa guerre, sa 911 et son moteur.">
+    <link rel="icon" href="../images/icone.svg">
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/commun.js"></script>
+</head>
+
+<body class="quiz">
+
+    <!-- Lien pour le clavier : il apparaît quand on appuie sur Tab -->
+    <a class="evitement" href="#contenu">Aller au contenu</a>
+
+    <!-- L'en-tête : le menu, identique sur toutes les pages -->
+    <header>
+        <nav aria-label="Menu principal">
+            <button class="menu" type="button" aria-expanded="false" aria-controls="liste-menu">Menu</button>
+            <ul id="liste-menu">
+                <li><a href="../index.html">Accueil</a></li>
+                <li><a href="historique.html">Histoire</a></li>
+                <li><a href="porsche-911.html">La 911</a></li>
+                <li><a href="visite.html">Visite 3D</a></li>
+                <li><a href="moteur.html">Moteur</a></li>
+                <li><a href="course.html">Course</a></li>
+                <li><a href="quiz.html" aria-current="page">Quiz</a></li>
+                <li><a href="sources.html">Sources</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="contenu" tabindex="-1">
+        <section class="question">
+            <p class="numero" id="numero"></p>
+            <h1 id="enonce" tabindex="-1">Quiz Porsche</h1>
+            <noscript><p>Le quiz a besoin de JavaScript.</p></noscript>
+            <div class="reponses"></div>
+            <div class="explication">
+                <p id="explication" role="status"></p>
+                <button class="bouton" type="button" id="suite" hidden>Question suivante</button>
+            </div>
+        </section>
+        <section class="compteur" aria-label="Votre score">
+            <svg viewBox="0 0 400 400" role="img" aria-label="Compte-tours qui affiche le score"></svg>
+        </section>
+    </main>
+
+    <script src="../js/quiz.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fr" data-racine="../">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>L'histoire de Porsche</title>
+    <meta name="description" content="De 1931 à aujourd'hui, l'histoire de Porsche en neuf dates, y compris la guerre.">
+    <link rel="icon" href="../images/icone.svg">
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/commun.js"></script>
+</head>
+
+<body class="histoire">
+
+    <!-- Lien pour le clavier : il apparaît quand on appuie sur Tab -->
+    <a class="evitement" href="#contenu">Aller au contenu</a>
+
+    <!-- L'en-tête : le menu, identique sur toutes les pages -->
+    <header>
+        <nav aria-label="Menu principal">
+            <button class="menu" type="button" aria-expanded="false" aria-controls="liste-menu">Menu</button>
+            <ul id="liste-menu">
+                <li><a href="../index.html">Accueil</a></li>
+                <li><a href="historique.html" aria-current="page">Histoire</a></li>
+                <li><a href="porsche-911.html">La 911</a></li>
+                <li><a href="visite.html">Visite 3D</a></li>
+                <li><a href="moteur.html">Moteur</a></li>
+                <li><a href="course.html">Course</a></li>
+                <li><a href="quiz.html">Quiz</a></li>
+                <li><a href="sources.html">Sources</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="contenu" tabindex="-1">
+        <h1 class="lecteur">L'histoire de Porsche</h1>
+
+        <!-- Une époque = un article. JavaScript n'en montre qu'un à la fois -->
+        <div class="epoques" aria-live="polite">
+            <article class="epoque active" id="1931">
+                <figure>
+                    <img src="../images/ferdinand.webp" alt="Ferdinand Porsche au volant, vers 1940" style="--cadre: 50% 25%">
+                    <figcaption>Ferdinand Porsche</figcaption>
+                </figure>
+                <div class="texte">
+                    <h2><span class="annee">1931</span> Un bureau, pas encore une marque</h2>
+                    <p>Le 25 avril 1931, l'ingénieur Ferdinand Porsche ouvre à Stuttgart un bureau d'études avec Anton Piëch et Adolf Rosenberger. Ils dessinent des voitures pour les autres.</p>
+                    <p>Rosenberger, qui est juif, est écarté de l'entreprise en 1935, sous le régime nazi.</p>
+                </div>
+            </article>
+            <article class="epoque" id="1934">
+                <figure>
+                    <img src="../images/kdf.webp" alt="Ferdinand Porsche, en costume, à côté d&#39;une Volkswagen entourée d&#39;invités" style="--cadre: 50% 60%" loading="lazy">
+                    <figcaption>Ferdinand Porsche (au fond, à droite) et la future Coccinelle</figcaption>
+                </figure>
+                <div class="texte">
+                    <h2><span class="annee">1934</span> La « voiture du peuple »</h2>
+                    <p>En juin 1934, Hitler commande à Porsche une voiture bon marché : la Volkswagen, future Coccinelle. Ferdinand Porsche adhère au parti nazi en 1937.</p>
+                    <p>Presque aucun client n'aura sa voiture avant la guerre. Mais son idée, un moteur à plat refroidi par air à l'arrière, sera celle de la 911.</p>
+                </div>
+            </article>
+            <article class="epoque" id="1939" data-guerre>
+                <figure>
+                    <img src="../images/elefant.webp" alt="Elefant, un chasseur de chars au camouflage beige et vert" style="--cadre: 40% 50%" loading="lazy">
+                    <figcaption>L&#39;Elefant, construit sur les châssis du char Tigre de Porsche</figcaption>
+                </figure>
+                <div class="texte">
+                    <h2><span class="annee">1939</span> Au service de la guerre</h2>
+                    <p>Porsche travaille pour l'armée allemande : versions militaires de la Volkswagen, char Tigre (P). Le Tigre de son concurrent Henschel est préféré, et 90 châssis Porsche deviennent des chasseurs de chars.</p>
+                    <p>L'entreprise a exploité des travailleurs forcés, dont beaucoup de Polonais. Cette partie de l'histoire compte autant que les victoires.</p>
+                </div>
+            </article>
+            <article class="epoque" id="1945" data-guerre>
+                <figure>
+                    <img src="../images/356n1.webp" alt="La 356 numéro 1 au musée Porsche" style="--cadre: 50% 50%" loading="lazy">
+                    <figcaption>La 356 n° 1, imaginée pendant ces années-là</figcaption>
+                </figure>
+                <div class="texte">
+                    <h2><span class="annee">1945</span> La prison et la scierie</h2>
+                    <p>Le 15 décembre 1945, les autorités françaises arrêtent Ferdinand Porsche pour crimes de guerre. Il est détenu à Dijon, sans procès, jusqu'en août 1947.</p>
+                    <p>Son fils Ferry fait vivre l'entreprise à Gmünd, en Autriche, dans une ancienne scierie. Il y prépare une petite voiture de sport.</p>
+                </div>
+            </article>
+            <article class="epoque" id="1948">
+                <figure>
+                    <img src="../images/356n1.webp" alt="Porsche 356 numéro 1, un roadster argenté de 1948" style="--cadre: 50% 50%" loading="lazy">
+                    <figcaption>La 356 n° 1</figcaption>
+                </figure>
+                <div class="texte">
+                    <h2><span class="annee">1948</span> La première Porsche</h2>
+                    <p>Le 8 juin 1948, la 356 n° 1 reçoit son autorisation de rouler. C'est la première voiture à porter le nom Porsche.</p>
+                    <p>Elle est légère et utilise beaucoup de pièces de Volkswagen. La marque naît donc sur les bases techniques posées avant et pendant la guerre.</p>
+                </div>
+            </article>
+            <article class="epoque" id="1964">
+                <figure>
+                    <img src="../images/f.webp" alt="Porsche 911 bleue de 1965" style="--cadre: 40% 50%" loading="lazy">
+                    <figcaption>Une 911 de 1965</figcaption>
+                </figure>
+                <div class="texte">
+                    <h2><span class="annee">1964</span> La 911 remplace la 356</h2>
+                    <p>Six cylindres au lieu de quatre, et une ligne que l'on reconnaît encore aujourd'hui. Elle devait s'appeler 901, mais Peugeot s'y oppose.</p>
+                    <p>Huit générations plus tard, elle est toujours fabriquée.</p>
+                </div>
+            </article>
+            <article class="epoque" id="1970">
+                <figure>
+                    <img src="../images/917.webp" alt="Porsche 917 K rouge et blanche numéro 23" style="--cadre: 45% 50%" loading="lazy">
+                    <figcaption>La 917 K numéro 23, aux couleurs de la victoire de 1970</figcaption>
+                </figure>
+                <div class="texte">
+                    <h2><span class="annee">1970</span> Le Mans, enfin</h2>
+                    <p>Présentée en 1969, la 917 et ses douze cylindres offrent à Porsche sa première victoire au classement général des 24 Heures du Mans, en 1970.</p>
+                    <p>La marque en compte aujourd'hui 19, un record. La dernière date de 2017.</p>
+                </div>
+            </article>
+            <article class="epoque" id="2002">
+                <figure>
+                    <img src="../images/cayenne.webp" alt="Porsche Cayenne Turbo noir" style="--cadre: 50% 50%" loading="lazy">
+                    <figcaption>Un Cayenne Turbo de 2007</figcaption>
+                </figure>
+                <div class="texte">
+                    <h2><span class="annee">2002</span> Un SUV chez Porsche ?</h2>
+                    <p>Le Cayenne choque les passionnés : une Porsche haute, lourde, familiale. C'est pourtant un énorme succès.</p>
+                    <p>L'argent qu'il rapporte aide la marque à continuer de développer ses voitures de sport.</p>
+                </div>
+            </article>
+            <article class="epoque" id="2019">
+                <figure>
+                    <img src="../images/taycan.webp" alt="Porsche Taycan 4S vue de face" style="--cadre: 50% 50%" loading="lazy">
+                    <figcaption>Un Taycan 4S de 2020</figcaption>
+                </figure>
+                <div class="texte">
+                    <h2><span class="annee">2019</span> Le silence</h2>
+                    <p>Le Taycan est la première Porsche de série 100 % électrique. La version Turbo S passe de 0 à 100 km/h en 2,8 secondes.</p>
+                    <p>Un retour aux sources : vers 1900, le jeune Ferdinand Porsche concevait déjà des voitures électriques, chez Lohner, à Vienne.</p>
+                </div>
+            </article>
+        </div>
+
+        <!-- La frise : des liens vers la même page (# suivi de l'id visé) -->
+        <nav class="frise" aria-label="Frise chronologique">
+            <ol>
+                <li><a href="#1931">1931</a></li>
+                <li><a href="#1934">1934</a></li>
+                <li><a href="#1939">1939</a></li>
+                <li><a href="#1945">1945</a></li>
+                <li><a href="#1948">1948</a></li>
+                <li><a href="#1964">1964</a></li>
+                <li><a href="#1970">1970</a></li>
+                <li><a href="#2002">2002</a></li>
+                <li><a href="#2019">2019</a></li>
+            </ol>
+            <div class="actions">
+                <button class="bouton discret" type="button" data-ouvre="modeles">Tableau</button>
+                <button class="bouton discret" type="button" id="avant">Précédent</button>
+                <button class="bouton" type="button" id="apres">Suivant</button>
+            </div>
+        </nav>
+
+        <!-- Le tableau de la première version du site, dans une fenêtre -->
+        <dialog id="modeles" aria-label="Les modèles emblématiques">
+            <div class="defile">
+                <table>
+                    <caption>Les modèles emblématiques</caption>
+                    <thead>
+                        <tr><th scope="col">Modèle</th><th scope="col">Année</th><th scope="col">Type</th><th scope="col">Pourquoi elle est célèbre</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row">356</th><td>1948</td><td>Sportive</td><td>La première voiture à porter le nom Porsche</td></tr>
+                        <tr><th scope="row">911</th><td>1964</td><td>Sportive</td><td>La plus connue, toujours produite</td></tr>
+                        <tr><th scope="row">917</th><td>1969</td><td>Course</td><td>Première victoire de Porsche au Mans, en 1970</td></tr>
+                        <tr><th scope="row">Cayenne</th><td>2002</td><td>SUV</td><td>Le premier SUV de la marque</td></tr>
+                        <tr><th scope="row">Taycan</th><td>2019</td><td>Électrique</td><td>La première Porsche 100 % électrique de série</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <form method="dialog"><button class="bouton">Fermer</button></form>
+        </dialog>
+    </main>
+
+    <script src="../js/historique.js"></script>
+</body>
+
+</html>

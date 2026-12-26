@@ -1,0 +1,393 @@
+/* ==========================================================
+   STYLE.CSS : le style commun aux pages du site
+
+   L'idée : chaque teinte est une vraie peinture Porsche, et elle
+   repeint la voiture ET la page. js/commun.js calcule quatre variables :
+     --peinture : le fond de la page, une nuance de la teinte choisie
+     --halo     : la lumière du studio, derrière la voiture
+     --bord     : la nuance des bords de l'écran
+     --encre    : noir ou blanc, selon ce qui se lit le mieux dessus
+
+   Sommaire : 1. Bases  2. Menu  3. Éléments communs  4. Accueil
+   5. Histoire  6. Générations  7. Visite 3D  8. Moteur
+   9. Course  10. Quiz  11. Sources  12. Petits écrans
+   ========================================================== */
+
+@font-face {
+	font-family: "Archivo";
+	src: url(../polices/archivo.woff2) format("woff2");
+	font-weight: 100 900;
+	font-stretch: 62% 125%; /* une seule police, de très étroite à très large */
+	font-display: swap;
+}
+
+/* Fondu entre deux pages (ignoré par les navigateurs qui ne connaissent pas) */
+@view-transition { navigation: auto; }
+
+
+/* ===== 1. Bases ===== */
+
+/* On déclare que ce sont des couleurs : le navigateur sait alors les fondre */
+@property --peinture { syntax: "<color>"; inherits: true; initial-value: #720D10; }
+@property --halo { syntax: "<color>"; inherits: true; initial-value: #991116; }
+@property --bord { syntax: "<color>"; inherits: true; initial-value: #3F0709; }
+
+:root {
+	--peinture: #720D10;
+	--halo: #991116;
+	--bord: #3F0709;
+	transition: --peinture .5s, --halo .5s, --bord .5s;
+	--encre: #FFFFFF;
+	--nuit: #141414;
+	--marge: clamp(16px, 3vw, 44px);
+	color-scheme: light;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+
+html { height: 100%; }
+
+body {
+	--centre: 50% 46%; /* où se trouve la lumière */
+	/* Un fond de studio photo : un halo, puis un dégradé vers les bords */
+	--studio:
+		radial-gradient(ellipse 62% 58% at var(--centre), var(--halo), transparent) fixed,
+		radial-gradient(ellipse 95% 95% at var(--centre), var(--peinture) 45%, var(--bord) 130%) fixed;
+	margin: 0;
+	min-height: 100%;
+	min-height: 100dvh;       /* la page fait la hauteur de l'écran */
+	display: grid;
+	grid-template-rows: auto 1fr; /* le menu, puis tout le reste */
+	font: 17px/1.5 "Archivo", Arial, sans-serif;
+	color: var(--encre);
+	background: var(--studio), var(--peinture);
+	overflow-x: clip;
+	transition: color .3s;
+}
+
+main { position: relative; display: grid; }
+main:focus { outline: none; }
+
+h1, h2, .grand {
+	margin: 0;
+	font-stretch: 125%;
+	font-weight: 800;
+	line-height: 1.02;
+	letter-spacing: -.02em;
+	text-wrap: balance;
+}
+h1 { font-size: clamp(28px, 4vw, 56px); }
+h2 { font-size: clamp(24px, 3vw, 42px); }
+p { margin: 0 0 .8em; max-width: 62ch; }
+a { color: inherit; text-underline-offset: 3px; }
+img { display: block; max-width: 100%; }
+canvas { display: block; }
+
+:focus-visible { outline: 3px solid var(--encre); outline-offset: 3px; }
+
+.evitement { position: absolute; left: -9999px; z-index: 20; padding: 12px 18px; background: var(--encre); color: var(--peinture); }
+.evitement:focus { left: 12px; top: 12px; }
+
+/* Texte lu par les lecteurs d'écran, mais pas affiché */
+.lecteur { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+[hidden] { display: none !important; }
+
+
+/* ===== 2. Menu ===== */
+header { position: relative; z-index: 10; }
+
+header nav { display: flex; align-items: center; justify-content: space-between; padding: 0 var(--marge); }
+header ul { display: flex; margin: 0 0 0 -14px; padding: 0; list-style: none; }
+header a { display: block; padding: 16px 14px 12px; font-weight: 600; text-decoration: none; }
+header a::after { content: ""; display: block; height: 3px; margin-top: 3px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .25s; }
+header a:hover::after, header a[aria-current]::after { transform: scaleX(1); }
+.menu { display: none; }
+
+
+/* ===== 3. Éléments communs ===== */
+button, .bouton, select { font: inherit; font-weight: 650; }
+button { color: inherit; cursor: pointer; }
+
+.bouton {
+	display: inline-flex; align-items: center; justify-content: center;
+	min-height: 48px; padding: 10px 22px;
+	border: 2px solid var(--encre); border-radius: 4px;
+	color: var(--peinture); background: var(--encre);
+	text-decoration: none;
+}
+.bouton:hover { text-decoration: underline; }
+.bouton.discret { color: var(--encre); background: transparent; }
+.bouton:disabled { opacity: .45; cursor: default; text-decoration: none; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* Le nuancier : un rond par teinte */
+.nuancier { margin: 0; padding: 0; border: 0; }
+.nuancier legend { padding: 0; font-weight: 600; }
+.nuancier div { display: flex; gap: 4px; margin: 0 -6px; }
+.nuancier label { position: relative; display: grid; place-items: center; width: 44px; height: 44px; cursor: pointer; }
+.nuancier input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.nuancier span { width: 30px; height: 30px; border: 2px solid var(--encre); border-radius: 50%; }
+.nuancier input:checked + span { box-shadow: 0 0 0 3px var(--peinture), 0 0 0 6px var(--encre); }
+.nuancier input:focus-visible + span { outline: 3px dashed var(--encre); outline-offset: 7px; }
+
+/* Choix entre plusieurs boutons (un seul est actif) */
+.choix { display: inline-flex; border: 2px solid var(--encre); border-radius: 4px; }
+.choix button { min-height: 44px; padding: 6px 16px; border: 0; background: none; }
+.choix button[aria-pressed="true"] { color: var(--peinture); background: var(--encre); }
+
+/* La fenêtre qui s'ouvre par-dessus la page (tableaux) */
+dialog { width: min(880px, calc(100vw - 32px)); max-height: 86dvh; padding: clamp(18px, 3vw, 36px); border: 0; border-radius: 6px; color: #141414; background: #FFF; overflow: auto; }
+dialog::backdrop { background: rgb(0 0 0 / .6); }
+dialog .bouton { color: #FFF; background: #141414; border-color: #141414; margin-top: 18px; }
+dialog :focus-visible { outline-color: #141414; }
+.defile { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 16px; font-variant-numeric: tabular-nums; }
+caption { padding-bottom: 14px; text-align: left; font: 800 26px/1.1 "Archivo", Arial, sans-serif; font-stretch: 125%; }
+th, td { padding: 9px 12px 9px 0; border-bottom: 1px solid #CCC; text-align: left; vertical-align: top; }
+thead th { border-bottom: 2px solid #141414; }
+
+/* Le message affiché pendant le chargement d'une voiture */
+.attente { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; pointer-events: none; }
+.attente img { width: min(720px, 90vw); border-radius: 6px; }
+
+
+/* ===== 4. Accueil ===== */
+.accueil main { grid-template-rows: auto 1fr auto; overflow: clip; }
+/* Le nom est un titre géant, DERRIÈRE la voiture */
+.accueil h1 { grid-area: 1 / 1; font-size: 18.2vw; line-height: .8; padding: 1.2vw 0 0 calc(var(--marge) - .06em); white-space: nowrap; }
+.accueil canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
+.accueil canvas:active { cursor: grabbing; }
+.accueil .bas { grid-row: 3; position: relative; display: flex; justify-content: space-between; align-items: end; gap: 32px; padding: 0 var(--marge) clamp(16px, 3vh, 32px); pointer-events: none; }
+.accueil .bas > * { pointer-events: auto; }
+.accueil .intro { max-width: 440px; }
+.reglages { display: grid; gap: 14px; justify-items: start; }
+
+
+/* ===== 5. Histoire ===== */
+.histoire main { grid-template: 1fr auto / 1.15fr 1fr; }
+.epoques { display: contents; }
+.epoque { display: contents; }
+.js .epoque:not(.active) { display: none; }
+.epoque figure { position: relative; grid-area: 1 / 1; margin: 0; background: var(--nuit); overflow: hidden; }
+.epoque img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--cadre, 50% 50%); }
+.epoque .texte { grid-area: 1 / 2; align-self: center; padding: 20px var(--marge); }
+.epoque h2 { margin-bottom: 14px; }
+.epoque .annee { display: block; font-size: clamp(72px, 13vw, 208px); font-stretch: 100%; line-height: .85; letter-spacing: -.05em; font-variant-numeric: tabular-nums; margin-bottom: 18px; }
+figcaption { position: absolute; left: 0; bottom: 0; padding: 6px 12px; font-size: 14px; color: #FFF; background: rgb(0 0 0 / .72); }
+/* Sans JavaScript, les époques se suivent simplement */
+html:not(.js) .epoque { display: block; grid-column: 1 / -1; }
+html:not(.js) .epoque figure { height: 50vh; }
+/* Pendant la guerre, la page perd ses couleurs */
+.guerre { --peinture: #2B2B2B; --halo: #3A3A3A; --bord: #161616; --encre: #FFFFFF; }
+.guerre .epoque img { filter: grayscale(1); }
+
+.frise { grid-column: 1 / -1; display: flex; align-items: center; gap: 16px; padding: 10px var(--marge) 14px; }
+.frise ol { flex: 1; display: flex; margin: 0; padding: 0; list-style: none; }
+.frise li { flex: 1; }
+.frise a { display: block; padding: 10px 0; font-weight: 600; text-decoration: none; font-variant-numeric: tabular-nums; }
+.frise a::before { content: ""; display: block; height: 4px; margin-bottom: 6px; background: currentColor; opacity: .35; }
+.frise a:hover::before { opacity: .7; }
+.frise a[aria-current]::before { height: 10px; margin: -6px 0 6px; opacity: 1; }
+.frise .actions { flex-wrap: nowrap; }
+
+
+/* ===== 6. Générations ===== */
+.generations main { grid-template: 1fr auto / 1fr 1.15fr; }
+.fiche { align-self: center; padding: 12px var(--marge); }
+.fiche h2 { font-size: clamp(30px, 4.4vw, 68px); }
+.fiche .annees { font-weight: 600; margin: 8px 0 14px; }
+.chiffres { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 6px 18px; margin: 18px 0 0; max-width: 560px; }
+.chiffres div { display: flex; flex-direction: column-reverse; }
+.chiffres dd { margin: 0; font-size: clamp(24px, 2.6vw, 38px); font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.chiffres dt { font-size: 14px; }
+.generations figure { position: relative; margin: 0; background: var(--nuit); overflow: hidden; }
+.generations figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* Le graphique sert aussi de menu : une colonne = une génération */
+.graphique { grid-column: 1 / -1; padding: 14px var(--marge); }
+.graphique .tete { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin-bottom: 10px; }
+.barres { display: flex; gap: clamp(4px, 1vw, 16px); height: clamp(130px, 25vh, 230px); }
+.barres button { flex: 1; align-items: stretch; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; padding: 0; border: 0; background: none; text-align: left; line-height: 1.25; }
+.barres i { display: block; width: 100%; flex: none; height: calc(var(--h) * 1%); margin: 4px 0 6px; background: var(--encre); opacity: .38; transition: height .5s, opacity .2s; }
+.barres button:hover i { opacity: .65; }
+.barres button[aria-pressed="true"] i { opacity: 1; }
+.barres b { font-size: clamp(14px, 1.4vw, 19px); font-variant-numeric: tabular-nums; }
+.barres span { font-size: 15px; font-weight: 500; white-space: nowrap; }
+
+
+/* ===== 7. Visite 3D ===== */
+.visite { --centre: 66% 46%; }
+.visite main { overflow: clip; align-items: end; }
+.visite canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
+.visite .cartel { position: relative; z-index: 1; justify-self: start; max-width: 500px; padding: 22px 26px clamp(16px, 4vh, 40px) var(--marge); }
+/* Le fond du texte s'efface en douceur vers la voiture */
+.visite .cartel::before {
+	content: ""; position: absolute; inset: -40px -90px 0 0; z-index: -1; pointer-events: none;
+	background: var(--studio);
+	mask: linear-gradient(to right, #000 72%, transparent), linear-gradient(to top, #000 80%, transparent);
+	mask-composite: intersect;
+}
+.visite .cartel h2 { margin-bottom: 12px; }
+.visite .cartel [aria-live] { min-height: 11.5em; }
+.visite .reglages { position: absolute; right: var(--marge); bottom: clamp(16px, 4vh, 40px); }
+
+
+/* ===== 8. Moteur ===== */
+.moteur main { grid-template-columns: minmax(300px, .8fr) 1.2fr; }
+.moteur h1 { font-size: clamp(24px, 2.7vw, 42px); }
+.moteur .pupitre .bouton { padding-inline: 16px; }
+.pupitre { align-self: center; padding: 14px var(--marge); }
+.regime { margin: 10px 0 0; font-size: clamp(56px, min(7.4vw, 13vh), 116px); font-weight: 800; font-stretch: 100%; line-height: .9; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.regime small { font-size: 18px; letter-spacing: 0; font-weight: 600; }
+input[type="range"] { width: 100%; height: 44px; margin: 0; accent-color: var(--encre); cursor: pointer; }
+.atelier { display: grid; grid-template-rows: 1fr auto; padding: 14px; color: #FFF; background: var(--nuit); --encre: #FFF; }
+.atelier svg { width: 100%; height: 100%; max-height: calc(100dvh - 210px); }
+.temps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 0; padding: 0; list-style: none; font-size: 15px; line-height: 1.35; }
+.temps li { padding-top: 8px; border-top: 6px solid var(--c); opacity: .55; }
+.temps li.actif { opacity: 1; }
+.temps b { display: block; font-size: 17px; }
+.allumage { display: flex; gap: 6px; margin: 6px 0 18px; padding: 0; list-style: none; }
+.allumage li { flex: 1; max-width: 52px; padding: 7px 0; border: 2px solid var(--encre); border-radius: 4px; text-align: center; font-weight: 800; }
+.allumage .feu { color: var(--peinture); background: var(--encre); }
+
+
+/* ===== 9. Course ===== */
+.course { --studio: linear-gradient(var(--bord), var(--peinture) 30%); }
+.course main { grid-template-rows: auto 1fr auto; overflow: clip; }
+.course canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.course main > div { position: relative; padding: 6px var(--marge); }
+.pilotes { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 24px; }
+.pilotes h1 { margin-right: auto; font-size: clamp(24px, 2.9vw, 44px); }
+.pilotes label { display: block; font-weight: 600; font-size: 15px; }
+select { min-height: 46px; padding: 6px 10px; border: 2px solid var(--encre); border-radius: 4px; color: #141414; background: #FFF; }
+.feux { justify-self: center; align-self: start; display: flex; gap: 12px; margin-top: 2vh; padding: 10px 16px !important; border-radius: 8px; background: var(--nuit); }
+.feux i { width: 36px; height: 36px; border-radius: 50%; background: #3A3A3A; }
+.feux i.rouge { background: #FF3B30; }
+.feux i.vert { background: #35D25F; }
+.course .tableau { display: flex; align-items: center; gap: 24px; padding-block: 14px !important; color: #FFF; background: var(--nuit); --encre: #FFF; --peinture: #141414; }
+.vitesse { min-width: 3.6em; font-size: clamp(34px, 5vw, 64px); font-weight: 800; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.vitesse small { display: block; font-size: 15px; font-weight: 500; letter-spacing: 0; }
+.piste { flex: 1; }
+.piste p { margin: 0 0 8px; max-width: none; min-height: 1.5em; }
+.piste div { position: relative; height: 10px; margin: 5px 0; background: #3A3A3A; }
+.piste div i { position: absolute; inset: 0 auto 0 0; width: 0; background: #FFF; }
+.piste div + div i { background: #9A9A9A; }
+
+
+/* ===== 10. Quiz ===== */
+.quiz main { grid-template-columns: 1.3fr 1fr; align-items: center; }
+.question { padding: 14px var(--marge); }
+.question .numero { margin-bottom: 10px; font-weight: 600; }
+.reponses { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 22px 0 14px; }
+.reponses button { min-height: 62px; padding: 12px 16px; border: 2px solid var(--encre); border-radius: 4px; background: none; text-align: left; line-height: 1.3; }
+.reponses button:not(:disabled):hover { color: var(--peinture); background: var(--encre); }
+.reponses button:disabled { cursor: default; opacity: .5; }
+.reponses .juste { opacity: 1 !important; color: var(--peinture); background: var(--encre); }
+.reponses .faux { opacity: 1 !important; border-style: dashed; text-decoration: line-through; }
+.explication { min-height: 5em; }
+.compteur { align-self: stretch; display: grid; place-items: center; padding: 16px; color: #FFF; background: var(--nuit); }
+.compteur svg { width: min(100%, 72vh, 560px); }
+.compteur #aiguille { transition: transform .9s cubic-bezier(.2, 1.3, .4, 1); transform-origin: 200px 200px; }
+
+
+/* ===== 11. Sources ===== */
+.sources main { display: block; padding: 24px var(--marge) 60px; color: #141414; background: #FFF; --encre: #141414; }
+.sources section { max-width: 1100px; margin-top: 36px; }
+.sources h2 { margin-bottom: 14px; }
+.sources li { margin-bottom: 6px; }
+
+
+/* ===== 12. Petits écrans ===== */
+@media (max-width: 860px) {
+	/* Le menu se replie derrière un bouton */
+	.js .menu { display: block; min-height: 48px; margin: 4px 0 4px auto; padding: 8px 14px; border: 2px solid var(--encre); border-radius: 4px; background: none; }
+	.js header ul { position: absolute; inset: 100% 0 auto; display: none; margin: 0; padding: 4px 6px 14px; background: var(--peinture); border-bottom: 2px solid var(--encre); }
+	.js header ul.ouvert { display: block; }
+	html:not(.js) header ul { flex-wrap: wrap; }
+	header a { padding: 9px 14px 5px; }
+
+	.accueil .bas { flex-direction: column; align-items: stretch; gap: 14px; }
+	.accueil .intro p { margin-bottom: 10px; }
+
+	.histoire main { grid-template: minmax(150px, 34dvh) 1fr auto / 1fr; }
+	.epoque .texte { grid-area: 2 / 1; padding-block: 14px 6px; align-self: start; }
+	.epoque .annee { margin-bottom: 10px; }
+	.frise { padding-top: 0; }
+	.frise ol { display: none; }
+	.frise .actions { width: 100%; }
+	.frise .bouton { flex: 1; padding-inline: 8px; }
+
+	.generations main { grid-template: 23dvh auto 1fr / 1fr; }
+	.generations figure { grid-row: 1; }
+	.fiche .annees { margin: 4px 0 8px; }
+	.chiffres { margin-top: 10px; }
+	.barres { height: 150px; }
+	.graphique { padding-top: 4px; align-self: end; }
+
+	.visite .cartel { max-width: none; width: 100%; padding: 14px var(--marge); }
+	.visite .cartel::before { right: 0; mask: linear-gradient(to top, #000 85%, transparent); }
+	.visite .cartel [aria-live] { min-height: 0; }
+	.visite .reglages { display: none; }
+
+	.moteur main, .quiz main { grid-template-columns: 1fr; }
+	.moteur main { grid-template-rows: 1fr auto; }
+	.atelier { grid-row: 1; padding: 8px 12px; }
+	.atelier svg { max-height: 27dvh; }
+	.pupitre { padding-block: 10px; align-self: start; }
+	.moteur .actions { flex-wrap: nowrap; gap: 8px; }
+	.moteur .pupitre .bouton { flex: auto; padding-inline: 8px; }
+	.moteur .pupitre p { margin-bottom: 8px; }
+	.moteur .pupitre .actions + p { margin-top: 10px !important; font-size: 15px; }
+	.allumage { margin-bottom: 6px; }
+	.temps { grid-template-columns: 1fr 1fr; gap: 4px 12px; }
+	.temps li { padding-top: 3px; border-top-width: 4px; }
+	.temps span { display: none; }
+	.temps b { font-size: 14px; }
+	.regime { margin-top: 6px; }
+
+	.pilotes h1 { width: 100%; }
+	.pilotes div { flex: 1; }
+	select { width: 100%; }
+	.course .tableau { flex-wrap: wrap; gap: 10px 18px; }
+	.course .tableau .bouton { width: 100%; order: 3; }
+
+	.compteur { grid-row: 1; padding: 6px; }
+	.compteur svg { width: min(56vw, 19dvh); }
+	.quiz main { grid-template-rows: auto 1fr; align-items: start; }
+	.explication { min-height: 0; }
+}
+
+@media (max-width: 480px) {
+	body { font-size: 16px; }
+	.reponses { grid-template-columns: 1fr; gap: 8px; margin: 14px 0 10px; }
+	.reponses button { min-height: 48px; padding: 8px 14px; }
+	.barres span { font-size: 13px; }
+	.chiffres { gap: 4px 10px; }
+	.nuancier label { width: 42px; }
+}
+
+/* La personne a demandé moins d'animations dans son système */
+@media (prefers-reduced-motion: reduce) {
+	*, ::before, ::after { transition: none !important; }
+	@view-transition { navigation: none; }
+}
+
+/* Petits téléphones : on resserre encore pour éviter l'ascenseur */
+@media (max-width: 860px) and (max-height: 740px) {
+	body { font-size: 15px; line-height: 1.4; }
+	.histoire main { grid-template-rows: 28dvh 1fr auto; }
+	.epoque .annee { font-size: 60px; }
+	.generations main { grid-template-rows: 17dvh auto 1fr; }
+	.barres { height: 112px; }
+	.graphique { padding-bottom: 8px; }
+	.graphique .tete { margin-bottom: 4px; }
+	.compteur svg { width: 13dvh; }
+	.question { padding-block: 8px; }
+	.question .numero { margin-bottom: 4px; }
+	.quiz h1 { font-size: 22px; }
+	.reponses { gap: 6px; }
+	.reponses button { min-height: 44px; padding-block: 5px; }
+	.atelier svg { max-height: 23dvh; }
+	.regime { font-size: 48px; }
+	.moteur .pupitre p { margin-bottom: 4px; }
+}

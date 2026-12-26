@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr" data-racine="../">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>La 911 en huit générations</title>
+    <meta name="description" content="Les huit générations de la Porsche 911 comparées : puissance, accélération, vitesse.">
+    <link rel="icon" href="../images/icone.svg">
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/commun.js"></script>
+</head>
+
+<body class="generations">
+
+    <!-- Lien pour le clavier : il apparaît quand on appuie sur Tab -->
+    <a class="evitement" href="#contenu">Aller au contenu</a>
+
+    <!-- L'en-tête : le menu, identique sur toutes les pages -->
+    <header>
+        <nav aria-label="Menu principal">
+            <button class="menu" type="button" aria-expanded="false" aria-controls="liste-menu">Menu</button>
+            <ul id="liste-menu">
+                <li><a href="../index.html">Accueil</a></li>
+                <li><a href="historique.html">Histoire</a></li>
+                <li><a href="porsche-911.html" aria-current="page">La 911</a></li>
+                <li><a href="visite.html">Visite 3D</a></li>
+                <li><a href="moteur.html">Moteur</a></li>
+                <li><a href="course.html">Course</a></li>
+                <li><a href="quiz.html">Quiz</a></li>
+                <li><a href="sources.html">Sources</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="contenu" tabindex="-1">
+        <h1 class="lecteur">La Porsche 911 en huit générations</h1>
+        <noscript><p>Cette page a besoin de JavaScript.</p></noscript>
+
+        <section class="fiche" aria-live="polite">
+            <h2 id="nom"></h2>
+            <p class="annees" id="annees"></p>
+            <p id="texte"></p>
+            <dl class="chiffres">
+                <div><dt>ch</dt><dd id="ch"></dd></div>
+                <div><dt>s, 0 à 100 km/h</dt><dd id="zero100"></dd></div>
+                <div><dt>km/h maximum</dt><dd id="max"></dd></div>
+                <div><dt>litres</dt><dd id="cylindree"></dd></div>
+            </dl>
+        </section>
+        <figure><img id="photo" src="../images/f.webp" alt=""></figure>
+
+        <!-- Le graphique sert aussi de menu : on clique sur une colonne -->
+        <section class="graphique" aria-label="Comparer les générations">
+            <div class="tete">
+                <div class="choix" role="group" aria-label="Donnée comparée">
+                    <button type="button" data-mesure="ch" aria-pressed="true">Puissance</button>
+                    <button type="button" data-mesure="zero100" aria-pressed="false">0 à 100</button>
+                    <button type="button" data-mesure="max" aria-pressed="false">Vitesse</button>
+                </div>
+                <span id="legende"></span>
+            </div>
+            <div class="barres"></div>
+        </section>
+    </main>
+
+    <script src="../js/donnees.js"></script>
+    <script src="../js/generations.js"></script>
+</body>
+
+</html>
